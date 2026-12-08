@@ -15,6 +15,9 @@ export const siteConfig = {
   /** Used for absolute URLs in metadata, sitemap and JSON-LD. */
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kaody.app').replace(/\/$/, ''),
 
+  /** Public contact address for feedback and support (website only for now). */
+  contactEmail: 'tantelygasikara@gmail.com',
+
   version: '1.0.0',
   releaseDate: '2026-12-08',
 

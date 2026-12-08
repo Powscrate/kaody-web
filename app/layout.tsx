@@ -110,7 +110,13 @@ const jsonLd = {
     'Split view with live web preview',
     'Dark and light themes',
   ],
-  author: { '@type': 'Organization', name: 'Kaody', url: siteConfig.siteUrl },
+  author: { '@type': 'Organization', name: 'Kaody', url: siteConfig.siteUrl, email: siteConfig.contactEmail },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    email: siteConfig.contactEmail,
+    contactType: 'customer support',
+    availableLanguage: ['en', 'fr'],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

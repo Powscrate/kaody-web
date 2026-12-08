@@ -283,6 +283,10 @@ const en = {
         q: 'Does it work offline?',
         a: 'The editor and terminal work fully offline. AI agents and package installs need an internet connection, since they reach a model provider and a package repository.',
       },
+      {
+        q: 'How can I send feedback?',
+        a: 'Email tantelygasikara@gmail.com — bug reports, feature ideas and questions are all welcome. There is no account or form in between.',
+      },
     ],
   },
 
@@ -298,6 +302,7 @@ const en = {
     product: 'Product',
     resources: 'Resources',
     legal: 'Legal',
+    contact: 'Feedback & contact',
     links: {
       features: 'Features',
       screens: 'Screenshots',
@@ -326,7 +331,7 @@ const fr: Dictionary = {
   meta: {
     title: 'Kaody — Éditeur de code, terminal Linux et agents IA pour Android',
     description:
-      'Une app Android gratuite : éditeur de code pro, vrai terminal Linux et agents IA gratuits. Téléchargez l’APK Kaody 1.0 — 4.4 Mo, Android 8.0+.',
+      'Une app Android gratuite : éditeur de code pro, vrai terminal Linux et agents IA gratuits. Téléchargez l’APK Kaody 1.0 — 5.6 Mo, Android 8.0+.',
   },
 
   a11y: {
@@ -364,7 +369,7 @@ const fr: Dictionary = {
     tagline: 'Votre code. Votre espace.',
     sub: 'Un éditeur de code pro, un vrai terminal Linux et des agents IA gratuits — sur votre téléphone Android.',
     download: 'Télécharger l’APK',
-    trust: ['Gratuit', 'Sans compte', 'Android 8.0+', '4.4 Mo'],
+    trust: ['Gratuit', 'Sans compte', 'Android 8.0+', '5.6 Mo'],
     terminalAria: 'Terminal animé : installation de Node.js et Git, puis clonage d’un dépôt en SSH',
   },
 
@@ -596,6 +601,10 @@ const fr: Dictionary = {
         q: 'Ça marche hors ligne ?',
         a: 'L’éditeur et le terminal fonctionnent entièrement hors ligne. Les agents IA et l’installation de paquets nécessitent une connexion, car ils joignent un fournisseur de modèle et un dépôt de paquets.',
       },
+      {
+        q: 'Comment envoyer un retour ?',
+        a: 'Écrivez à tantelygasikara@gmail.com — rapports de bugs, idées de fonctionnalités et questions sont les bienvenus. Ni compte ni formulaire intermédiaire.',
+      },
     ],
   },
 
@@ -603,7 +612,7 @@ const fr: Dictionary = {
     title: 'Télécharger Kaody 1.0',
     sub: 'Gratuit, sans compte. Votre code reste sur votre téléphone.',
     button: 'Télécharger Kaody 1.0',
-    meta: 'v1.0.0 · 4.4 Mo · Android 8.0+ · Téléchargement direct',
+    meta: 'v1.0.0 · 5.6 Mo · Android 8.0+ · Téléchargement direct',
   },
 
   footer: {
@@ -611,6 +620,7 @@ const fr: Dictionary = {
     product: 'Produit',
     resources: 'Ressources',
     legal: 'Légal',
+    contact: 'Contact et retours',
     links: {
       features: 'Fonctions',
       screens: 'Captures',

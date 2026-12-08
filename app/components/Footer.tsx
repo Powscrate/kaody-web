@@ -47,6 +47,15 @@ export function Footer() {
                 Android {siteConfig.minAndroid}+
               </span>
             </div>
+            <div className="mt-5">
+              <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.contact}</h2>
+              <a
+                href={`mailto:${siteConfig.contactEmail}`}
+                className="mt-2 inline-block break-all font-mono text-[0.78rem] text-[#8a93a6] underline decoration-white/15 underline-offset-4 transition-colors hover:text-[#e6e8ee]"
+              >
+                {siteConfig.contactEmail}
+              </a>
+            </div>
           </div>
 
           <nav aria-label={t.footer.product}>
