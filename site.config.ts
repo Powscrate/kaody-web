@@ -4,8 +4,7 @@
  *  Update version, file, size and checksum here; the whole site follows.
  *
  *  To publish a release:
- *   1. Drop the APK in `public/downloads/` (or point `downloadPath` at a
- *      GitHub Releases URL, e.g. https://github.com/Powscrate/terminix/releases/…)
+ *   1. Drop the APK in `public/downloads/` (served directly by this site).
  *   2. Bump `version`, `fileSize`, `releaseDate`.
  *   3. Paste the real `sha256` (output of `sha256sum kaody-1.0.0.apk`).
  * ─────────────────────────────────────────────────────────────────────────────
@@ -22,9 +21,9 @@ export const siteConfig = {
   /** Public path of the APK (relative to the site root, or a full URL). */
   downloadPath: '/downloads/kaody-1.0.0.apk',
   /** Shown next to the button, e.g. "~9 MB". */
-  fileSize: '9 MB',
+  fileSize: '4.6 MB',
   /** Bytes — used by JSON-LD `fileSize`. */
-  fileSizeBytes: 9_437_184,
+  fileSizeBytes: 4_633_770,
 
   /**
    * SHA-256 of the published APK.
@@ -32,14 +31,10 @@ export const siteConfig = {
    * verifies against a fake hash. Replace it with the real digest to remove
    * the "placeholder" note automatically.
    */
-  sha256: '0000000000000000000000000000000000000000000000000000000000000000',
+  sha256: 'f11ebd395bbcff214d2fc4f3bb4109e315043c7392984ee7f429ada8e79f7dfe',
 
   minAndroid: '8.0',
   arch: 'arm64',
-
-  repoUrl: 'https://github.com/Powscrate/terminix',
-  licenseName: 'GPL-3.0',
-  licenseUrl: 'https://www.gnu.org/licenses/gpl-3.0.html',
 } as const;
 
 const PLACEHOLDER_SHA = /^0+$/;

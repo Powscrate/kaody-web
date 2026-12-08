@@ -408,38 +408,83 @@
   }
 
   /* Phone bezel */
+  /* Realistic modern Android phone (Pixel-like). Sizes scale with the
+     phone's width (percentages only), so every usage —
+     from the 8rem hero phone to the carousel — keeps the same proportions. */
   .phone {
     position: relative;
-    border-radius: 2.4rem;
-    padding: 0.5rem;
-    background: linear-gradient(160deg, #2a2f3b 0%, #14171e 30%, #0c0e13 100%);
+    /* thin uniform bezel + 1.5px metallic frame */
+    padding: 3.6%;
+    border: 1.5px solid transparent;
+    /* horizontal % of width / vertical % of height ≈ same visual radius */
+    border-radius: 14% / 6.4%;
+    background:
+      linear-gradient(#0a0b0e, #0a0b0e) padding-box,
+      linear-gradient(145deg, #8a909c 0%, #3a3f49 18%, #1c1f26 45%, #4a505c 72%, #a3a9b4 100%) border-box;
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 40px 100px -30px rgba(0, 0, 0, 0.9),
-      0 0 90px -30px rgba(255, 122, 26, 0.45);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 1px 0 rgba(255, 255, 255, 0.04),
+      0 30px 60px -25px rgba(0, 0, 0, 0.85),
+      0 12px 24px -12px rgba(0, 0, 0, 0.6),
+      0 0 80px -35px rgba(255, 122, 26, 0.4);
+  }
+
+  /* volume rocker (right edge) */
+  .phone::before,
+  .phone::after {
+    content: "";
+    position: absolute;
+    right: -3.5px;
+    width: 2.5px;
+    border-radius: 0 2px 2px 0;
+    background: linear-gradient(90deg, #2a2e36, #7d838e 60%, #3a3e46);
+    pointer-events: none;
   }
 
   .phone::before {
-    content: "";
-    position: absolute;
-    inset: 0.28rem;
-    border-radius: 2.15rem;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    pointer-events: none;
-    z-index: 2;
+    top: 36%;
+    height: 17%;
+  }
+
+  /* power key, above the volume rocker */
+  .phone::after {
+    top: 22%;
+    height: 8%;
   }
 
   .phone-screen {
     position: relative;
-    border-radius: 1.95rem;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 11% / 5.1%;
     overflow: hidden;
     background: #05070a;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9);
+  }
+
+  /* centered punch-hole camera */
+  .phone-screen::after {
+    content: "";
+    position: absolute;
+    top: 1.2%;
+    left: 50%;
+    width: 4.6%;
+    aspect-ratio: 1;
+    min-width: 6px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 35%, #2b3140 0 18%, #07080b 45%, #000 100%);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+    z-index: 2;
+    pointer-events: none;
   }
 
   .phone-screen img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
 }
 

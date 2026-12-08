@@ -131,6 +131,8 @@ export function DecodeText({
 
   useEffect(() => {
     const node = ref.current;
+    // Always show the current text first (e.g. after a language switch), even if no animation runs.
+    setDisplay(text);
     if (!node) return;
 
     if (reducedMotionQuery().matches) return;
@@ -146,8 +148,6 @@ export function DecodeText({
       return 0.3 + (i / Math.max(chars.length, 1)) * 0.6 + Math.random() * 0.08;
     });
     const settleTarget = chars.length; // spaces count too — otherwise it never resolves
-
-    setDisplay(chars.map((c) => (c === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join(''));
 
     const tick = (now: number) => {
       if (!start) start = now;
@@ -181,6 +181,7 @@ export function DecodeText({
         io.disconnect();
         setDecoding(true);
         timer = setTimeout(() => {
+          setDisplay(chars.map((c) => (c === ' ' ? ' ' : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join(''));
           raf = requestAnimationFrame(tick);
         }, delay);
       },

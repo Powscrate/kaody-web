@@ -7,5 +7,5 @@ The checksum printed on the site is generated from `site.config.ts`, so it alway
 matches whatever you publish — no second place to edit.
 
 > GitHub Pages serves files up to 100 MB; Android APKs of this size type (~9 MB) are fine.
-> If you host the APK on GitHub Releases instead, set `downloadPath` in
-> `site.config.ts` to the absolute release URL.
+> This folder is deployed with the site (not git-ignored), so the APK is
+> downloaded directly from the site.

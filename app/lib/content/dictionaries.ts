@@ -13,7 +13,7 @@ const en = {
   meta: {
     title: 'Kaody — Code editor, Linux terminal & AI agents for Android',
     description:
-      'A free, open-source Android app with a pro code editor, a real Linux terminal and free AI coding agents. Download the Kaody 1.0 APK — ~9 MB, Android 8.0+.',
+      'A free Android app with a pro code editor, a real Linux terminal and free AI coding agents. Download the Kaody 1.0 APK — ~5 MB, Android 8.0+.',
   },
 
   a11y: {
@@ -41,7 +41,6 @@ const en = {
     install: 'Install',
     faq: 'FAQ',
     download: 'Download',
-    github: 'GitHub',
   },
 
   hero: {
@@ -52,29 +51,23 @@ const en = {
     tagline: 'Your code. Your space.',
     sub: 'A pro code editor, a real Linux terminal and free AI coding agents — on your Android phone.',
     download: 'Download APK',
-    github: 'View on GitHub',
-    trust: ['Free', 'Open source (GPL-3.0)', 'Android 8.0+', '~9 MB'],
-    terminalAria: 'Animated terminal: install tools, clone a repository and launch an AI agent',
+    trust: ['Free', 'No account', 'Android 8.0+', '~5 MB'],
+    terminalAria: 'Animated terminal: install Node.js and Git, then clone a repository over SSH',
   },
 
   terminal: {
     title: 'kaody — zsh — 80×24',
     lines: [
       { kind: 'cmd', text: 'pkg install nodejs git' },
-      { kind: 'out', text: 'Resolving packages… done' },
-      { kind: 'ok', text: 'nodejs 24.9.0 · git 2.56.1 installed' },
+      { kind: 'ok', text: 'nodejs, git installed' },
+      { kind: 'cmd', text: 'node -v' },
+      { kind: 'out', text: 'v22.11.0' },
       { kind: 'cmd', text: 'git clone git@github.com:you/app.git' },
-      { kind: 'out', text: 'Cloning into app… done. 128 objects, 1.4 MiB' },
-      { kind: 'ok', text: 'Connected to GitHub with SSH — no tokens' },
-      { kind: 'cmd', text: 'cd app && opencode' },
-      { kind: 'agent', text: 'agent  ›  add the dark mode toggle to settings' },
-      { kind: 'agentDim', text: 'plan   ›  read lib/settings.ts → patch 3 files' },
-      { kind: 'agentDim', text: 'write  ›  feat(theme): dark toggle  +64 −2' },
-      { kind: 'ok', text: 'done in 11s — 0 credits spent' },
+      { kind: 'out', text: "Cloning into 'app'…" },
+      { kind: 'ok', text: 'Connected with SSH — no tokens' },
+      { kind: 'cmd', text: 'ls app' },
+      { kind: 'out', text: 'README.md  package.json  src/' },
     ],
-    input: 'ask the agent…',
-    agentTitle: 'opencode',
-    agentModel: 'free model',
     status: 'connected',
   },
 
@@ -103,8 +96,8 @@ const en = {
       {
         icon: 'spark',
         title: 'Free AI agents',
-        desc: 'OpenCode is built in and opens in one tap — no setup, no config files. More agents are on the way, including Claude Code.',
-        points: ['OpenCode', 'One tap', 'No setup'],
+        desc: 'OpenCode is built in; Kilo Code and Cline install in one tap — no setup, no config files. Claude Code is on the way.',
+        points: ['OpenCode', 'Kilo Code', 'Cline'],
       },
       {
         icon: 'git',
@@ -155,19 +148,41 @@ const en = {
   agents: {
     eyebrow: 'AI agents',
     title: 'Coding agents, already in the box',
-    sub: 'No API keys to hunt for, no Node setup, no second app. Tap the agent, describe the change, watch it work in the shared workspace.',
+    sub: 'No API keys to hunt for, no second app. OpenCode is built in; Kilo Code and Cline install automatically in one tap — Kaody sets up a Debian environment and Node.js for you. Describe the change and watch it work in the shared workspace.',
     available: 'Available',
     free: 'Free',
     soon: 'Coming soon',
     cards: [
       {
+        id: 'opencode',
+        soon: false,
         name: 'OpenCode',
         tagline: 'Open-source terminal agent',
-        desc: 'Built into Kaody and ready on first launch. Reads your files, plans, edits and explains — inside the terminal you already have.',
-        features: ['One tap to start', 'Free model included', 'Runs in your workspace'],
+        desc: 'Built into Kaody and ready on first launch. Reads your files, plans, edits and explains — with free models included.',
+        features: ['Built in, one tap', 'Free models included', 'Runs in your workspace'],
         cta: 'Included in 1.0',
       },
       {
+        id: 'kilo',
+        soon: false,
+        name: 'Kilo Code',
+        tagline: 'Open-source coding agent',
+        desc: 'Hundreds of models, free ones included. Runs in a Debian environment that Kaody installs automatically.',
+        features: ['Many models, some free', 'Auto-installed Debian env', 'One-tap install'],
+        cta: 'One-tap install',
+      },
+      {
+        id: 'cline',
+        soon: false,
+        name: 'Cline',
+        tagline: 'Autonomous coding agent',
+        desc: 'Plans first, then acts: reads the project, proposes changes, edits files and runs commands with your approval.',
+        features: ['Plan / Act modes', 'Auto-installed Debian env', 'One-tap install'],
+        cta: 'One-tap install',
+      },
+      {
+        id: 'claude',
+        soon: true,
         name: 'Claude Code',
         tagline: 'Anthropic’s coding agent',
         desc: 'Arriving in a later release with the same one-tap flow. Bring your own Anthropic account when it lands.',
@@ -209,7 +224,7 @@ const en = {
     steps: [
       {
         title: 'Download the APK',
-        desc: 'Grab kaody-1.0.0.apk from this page. Your browser asks whether to keep the file — keep it.',
+        desc: 'Tap Download: kaody-1.0.0.apk downloads directly from this site. If your browser asks whether to keep the file, keep it.',
       },
       {
         title: 'Allow installs from your browser',
@@ -231,7 +246,7 @@ const en = {
       hint: 'Compare with sha256sum kaody-1.0.0.apk on your computer before installing.',
     },
     reqTitle: 'Requirements',
-    reqs: ['Android 8.0 (Oreo) or newer', 'arm64 device recommended', '~9 MB download'],
+    reqs: ['Android 8.0 (Oreo) or newer', 'arm64 device recommended', '~5 MB download'],
   },
 
   faq: {
@@ -240,7 +255,7 @@ const en = {
     items: [
       {
         q: 'Is it free?',
-        a: 'Yes. Kaody is free, with no ads, no trial and no account. The source is on GitHub under GPL-3.0, so you can inspect it, build it or fork it.',
+        a: 'Yes, Kaody is free — no ads, no trial and no account. The built-in OpenCode agent and the one-tap Kilo Code and Cline agents can all be used with free models.',
       },
       {
         q: 'Does it need root?',
@@ -259,6 +274,10 @@ const en = {
         a: 'The editor highlights JavaScript, TypeScript, Python, Rust, Go, HTML, CSS, Markdown and more. In the terminal you can install Node.js, Python, Rust and many other tools with a single pkg command.',
       },
       {
+        q: 'Which AI agents are included?',
+        a: 'OpenCode is built in. Kilo Code and Cline install automatically in one tap: Kaody sets up a Debian environment and Node.js for you. Claude Code will come in a later release.',
+      },
+      {
         q: 'Does it work offline?',
         a: 'The editor and terminal work fully offline. AI agents and package installs need an internet connection, since they reach a model provider and a package repository.',
       },
@@ -267,10 +286,9 @@ const en = {
 
   cta: {
     title: 'Download Kaody 1.0',
-    sub: 'Free and open source. Your code stays on your phone.',
+    sub: 'Free, no account. Your code stays on your phone.',
     button: 'Download Kaody 1.0',
-    github: 'Star on GitHub',
-    meta: 'v1.0.0 · ~9 MB · Android 8.0+ · GPL-3.0',
+    meta: 'v1.0.0 · ~5 MB · Android 8.0+ · Direct download',
   },
 
   footer: {
@@ -283,21 +301,20 @@ const en = {
       screens: 'Screenshots',
       install: 'Install',
       faq: 'FAQ',
-      github: 'GitHub',
-      repo: 'Source code',
-      releases: 'Releases',
+      download: 'Download APK',
       licenses: 'Licenses & credits',
       privacy: 'Privacy',
-      license: 'GPL-3.0 licence',
     },
     licensesTitle: 'Licenses & credits',
     licensesBody:
-      'Kaody is released under the GNU General Public License v3.0. It is built on the work of the Termux, CodeMirror, OpenCode and open-source Linux communities, with JetBrains Mono, Inter and the Solarized colour schemes. Full third-party notices ship inside the APK (Settings → About → Licences).',
+      'Kaody is proprietary software. It includes open-source components from the Termux, CodeMirror, OpenCode, Debian and Linux communities, with JetBrains Mono, Inter and the Solarized colour schemes; full third-party notices ship inside the app (Settings → About → Licences). OpenCode, Kilo Code, Cline, Claude and their logos are trademarks of their respective owners.',
     privacyTitle: 'Privacy',
     privacyBody:
       'This website uses no cookies, trackers or third-party analytics. The app keeps your files on your device; AI agents only reach the provider you choose.',
     notFound: 'Page not found',
-    copyright: (year: number) => `© ${year} Kaody. Free software under GPL-3.0.`,
+    copyright: (year: number) => `© ${year} Kaody. All rights reserved.`,
+    thirdParty: 'Includes open-source components (see in-app credits).',
+    trademarks: 'Agent logos are trademarks of their respective owners.',
     builtWith: 'Built with Next.js · Served as a static site',
   },
 };
@@ -307,7 +324,7 @@ const fr: Dictionary = {
   meta: {
     title: 'Kaody — Éditeur de code, terminal Linux et agents IA pour Android',
     description:
-      'Une app Android gratuite et open source : éditeur de code pro, vrai terminal Linux et agents IA gratuits. Téléchargez l’APK Kaody 1.0 — ~9 Mo, Android 8.0+.',
+      'Une app Android gratuite : éditeur de code pro, vrai terminal Linux et agents IA gratuits. Téléchargez l’APK Kaody 1.0 — ~5 Mo, Android 8.0+.',
   },
 
   a11y: {
@@ -335,7 +352,6 @@ const fr: Dictionary = {
     install: 'Installer',
     faq: 'FAQ',
     download: 'Télécharger',
-    github: 'GitHub',
   },
 
   hero: {
@@ -346,29 +362,23 @@ const fr: Dictionary = {
     tagline: 'Votre code. Votre espace.',
     sub: 'Un éditeur de code pro, un vrai terminal Linux et des agents IA gratuits — sur votre téléphone Android.',
     download: 'Télécharger l’APK',
-    github: 'Voir sur GitHub',
-    trust: ['Gratuit', 'Open source (GPL-3.0)', 'Android 8.0+', '~9 Mo'],
-    terminalAria: 'Terminal animé : installation d’outils, clonage d’un dépôt et lancement d’un agent IA',
+    trust: ['Gratuit', 'Sans compte', 'Android 8.0+', '~5 Mo'],
+    terminalAria: 'Terminal animé : installation de Node.js et Git, puis clonage d’un dépôt en SSH',
   },
 
   terminal: {
     title: 'kaody — zsh — 80×24',
     lines: [
       { kind: 'cmd', text: 'pkg install nodejs git' },
-      { kind: 'out', text: 'Résolution des paquets… terminé' },
-      { kind: 'ok', text: 'nodejs 24.9.0 · git 2.56.1 installés' },
+      { kind: 'ok', text: 'nodejs, git installés' },
+      { kind: 'cmd', text: 'node -v' },
+      { kind: 'out', text: 'v22.11.0' },
       { kind: 'cmd', text: 'git clone git@github.com:you/app.git' },
-      { kind: 'out', text: 'Clonage dans app… terminé. 128 objets, 1,4 Mio' },
-      { kind: 'ok', text: 'Connecté à GitHub avec SSH — sans token' },
-      { kind: 'cmd', text: 'cd app && opencode' },
-      { kind: 'agent', text: 'agent  ›  ajoute le mode sombre dans les réglages' },
-      { kind: 'agentDim', text: 'plan   ›  lire lib/settings.ts → modifier 3 fichiers' },
-      { kind: 'agentDim', text: 'write  ›  feat(theme): bascule sombre  +64 −2' },
-      { kind: 'ok', text: 'terminé en 11 s — 0 crédit utilisé' },
+      { kind: 'out', text: "Clonage dans 'app'…" },
+      { kind: 'ok', text: 'Connecté avec SSH — sans token' },
+      { kind: 'cmd', text: 'ls app' },
+      { kind: 'out', text: 'README.md  package.json  src/' },
     ],
-    input: 'demandez à l’agent…',
-    agentTitle: 'opencode',
-    agentModel: 'modèle gratuit',
     status: 'connecté',
   },
 
@@ -397,8 +407,8 @@ const fr: Dictionary = {
       {
         icon: 'spark',
         title: 'Agents IA gratuits',
-        desc: 'OpenCode est intégré et se lance en un geste — zéro configuration. D’autres agents arrivent, dont Claude Code.',
-        points: ['OpenCode', 'Un geste', 'Zéro config'],
+        desc: 'OpenCode est intégré ; Kilo Code et Cline s’installent en un geste — zéro configuration. Claude Code arrive bientôt.',
+        points: ['OpenCode', 'Kilo Code', 'Cline'],
       },
       {
         icon: 'git',
@@ -449,19 +459,41 @@ const fr: Dictionary = {
   agents: {
     eyebrow: 'Agents IA',
     title: 'Des agents de code, déjà inclus',
-    sub: 'Pas de clé API à chercher, pas d’installation Node, pas de seconde app. Touchez l’agent, décrivez le changement, regardez-le travailler dans l’espace partagé.',
+    sub: 'Pas de clé API à chercher, pas de seconde app. OpenCode est intégré ; Kilo Code et Cline s’installent automatiquement en un geste — Kaody prépare pour vous un environnement Debian et Node.js. Décrivez le changement, regardez-le travailler dans l’espace partagé.',
     available: 'Disponible',
     free: 'Gratuit',
     soon: 'Bientôt',
     cards: [
       {
+        id: 'opencode',
+        soon: false,
         name: 'OpenCode',
         tagline: 'Agent de terminal open source',
-        desc: 'Intégré à Kaody et prêt au premier lancement. Il lit vos fichiers, planifie, modifie et explique — dans le terminal que vous avez déjà.',
-        features: ['Un geste pour lancer', 'Modèle gratuit inclus', 'Dans votre espace'],
+        desc: 'Intégré à Kaody et prêt au premier lancement. Il lit vos fichiers, planifie, modifie et explique — modèles gratuits inclus.',
+        features: ['Intégré, un geste', 'Modèles gratuits inclus', 'Dans votre espace'],
         cta: 'Inclus dans la 1.0',
       },
       {
+        id: 'kilo',
+        soon: false,
+        name: 'Kilo Code',
+        tagline: 'Agent de code open source',
+        desc: 'Des centaines de modèles, dont des gratuits. Tourne dans un environnement Debian que Kaody installe automatiquement.',
+        features: ['Nombreux modèles, dont gratuits', 'Debian installé auto', 'Installation en un geste'],
+        cta: 'Installation en un geste',
+      },
+      {
+        id: 'cline',
+        soon: false,
+        name: 'Cline',
+        tagline: 'Agent de code autonome',
+        desc: 'Il planifie puis agit : lit le projet, propose des changements, modifie les fichiers et lance des commandes avec votre accord.',
+        features: ['Modes Plan / Act', 'Debian installé auto', 'Installation en un geste'],
+        cta: 'Installation en un geste',
+      },
+      {
+        id: 'claude',
+        soon: true,
         name: 'Claude Code',
         tagline: 'L’agent d’Anthropic',
         desc: 'Prévu dans une prochaine version, avec le même lancement en un geste. Votre compte Anthropic dès sa sortie.',
@@ -503,7 +535,7 @@ const fr: Dictionary = {
     steps: [
       {
         title: 'Téléchargez l’APK',
-        desc: 'Récupérez kaody-1.0.0.apk sur cette page. Votre navigateur vous demande de garder le fichier — gardez-le.',
+        desc: 'Touchez Télécharger : kaody-1.0.0.apk se télécharge directement depuis ce site. Si le navigateur demande de garder le fichier, gardez-le.',
       },
       {
         title: 'Autorisez l’installation depuis le navigateur',
@@ -534,7 +566,7 @@ const fr: Dictionary = {
     items: [
       {
         q: 'C’est gratuit ?',
-        a: 'Oui. Kaody est gratuit, sans pub, sans essai et sans compte. Le code source est sur GitHub sous GPL-3.0 : vous pouvez l’inspecter, le compiler ou le forker.',
+        a: 'Oui, Kaody est gratuit — sans pub, sans essai et sans compte. L’agent OpenCode intégré et les agents Kilo Code et Cline (installés en un geste) s’utilisent avec des modèles gratuits.',
       },
       {
         q: 'Faut-il le root ?',
@@ -553,6 +585,10 @@ const fr: Dictionary = {
         a: 'L’éditeur colore JavaScript, TypeScript, Python, Rust, Go, HTML, CSS, Markdown et plus encore. Dans le terminal, vous installez Node.js, Python, Rust et de nombreux autres outils avec une seule commande pkg.',
       },
       {
+        q: 'Quels agents IA sont inclus ?',
+        a: 'OpenCode est intégré. Kilo Code et Cline s’installent automatiquement en un geste : Kaody prépare pour vous un environnement Debian et Node.js. Claude Code arrivera dans une prochaine version.',
+      },
+      {
         q: 'Ça marche hors ligne ?',
         a: 'L’éditeur et le terminal fonctionnent entièrement hors ligne. Les agents IA et l’installation de paquets nécessitent une connexion, car ils joignent un fournisseur de modèle et un dépôt de paquets.',
       },
@@ -561,10 +597,9 @@ const fr: Dictionary = {
 
   cta: {
     title: 'Télécharger Kaody 1.0',
-    sub: 'Gratuit et open source. Votre code reste sur votre téléphone.',
+    sub: 'Gratuit, sans compte. Votre code reste sur votre téléphone.',
     button: 'Télécharger Kaody 1.0',
-    github: 'Star sur GitHub',
-    meta: 'v1.0.0 · ~9 Mo · Android 8.0+ · GPL-3.0',
+    meta: 'v1.0.0 · ~5 Mo · Android 8.0+ · Téléchargement direct',
   },
 
   footer: {
@@ -577,21 +612,20 @@ const fr: Dictionary = {
       screens: 'Captures',
       install: 'Installer',
       faq: 'FAQ',
-      github: 'GitHub',
-      repo: 'Code source',
-      releases: 'Versions',
+      download: 'Télécharger l’APK',
       licenses: 'Licences et crédits',
       privacy: 'Confidentialité',
-      license: 'Licence GPL-3.0',
     },
     licensesTitle: 'Licences et crédits',
     licensesBody:
-      'Kaody est publié sous licence GNU General Public License v3.0. Il s’appuie sur le travail des communautés Termux, CodeMirror, OpenCode et Linux libre, avec JetBrains Mono, Inter et les palettes Solarized. Les mentions complètes sont incluses dans l’APK (Réglages → À propos → Licences).',
+      'Kaody est un logiciel propriétaire. Il inclut des composants open source des communautés Termux, CodeMirror, OpenCode, Debian et Linux, avec JetBrains Mono, Inter et les palettes Solarized ; les mentions complètes sont incluses dans l’app (Réglages → À propos → Licences). OpenCode, Kilo Code, Cline, Claude et leurs logos sont des marques de leurs propriétaires respectifs.',
     privacyTitle: 'Confidentialité',
     privacyBody:
       'Ce site n’utilise ni cookie, ni traqueur, ni outil d’analyse tiers. L’app conserve vos fichiers sur votre appareil ; les agents IA ne joignent que le fournisseur que vous choisissez.',
     notFound: 'Page introuvable',
-    copyright: (year: number) => `© ${year} Kaody. Logiciel libre sous GPL-3.0.`,
+    copyright: (year: number) => `© ${year} Kaody. Tous droits réservés.`,
+    thirdParty: 'Inclut des composants open source (voir les crédits dans l’app).',
+    trademarks: 'Les logos des agents sont des marques de leurs propriétaires respectifs.',
     builtWith: 'Réalisé avec Next.js · Hébergé en statique',
   },
 };

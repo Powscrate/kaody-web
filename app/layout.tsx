@@ -93,10 +93,9 @@ const jsonLd = {
   installUrl: getAbsoluteDownloadUrl(),
   datePublished: siteConfig.releaseDate,
   description:
-    'Kaody is a free, open-source Android app combining a professional code editor, a real Linux terminal and free AI coding agents (OpenCode built in).',
+    'Kaody is a free Android app combining a professional code editor, a real Linux terminal and free AI coding agents (OpenCode built in; Kilo Code and Cline in one tap).',
   inLanguage: ['en', 'fr'],
   isAccessibleForFree: true,
-  license: siteConfig.licenseUrl,
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -106,13 +105,12 @@ const jsonLd = {
   featureList: [
     'Code editor with syntax highlighting and autocomplete',
     'Real Linux terminal with package management',
-    'Built-in free AI coding agent (OpenCode)',
+    'Built-in free AI coding agent (OpenCode), one-tap Kilo Code and Cline',
     'One-tap Git over SSH for GitHub, GitLab and Codeberg',
     'Split view with live web preview',
     'Dark and light themes',
   ],
-  author: { '@type': 'Organization', name: 'Kaody', url: siteConfig.repoUrl },
-  sameAs: [siteConfig.repoUrl],
+  author: { '@type': 'Organization', name: 'Kaody', url: siteConfig.siteUrl },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

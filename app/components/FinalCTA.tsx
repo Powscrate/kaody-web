@@ -3,7 +3,6 @@
 import { useLocale } from './LocaleProvider';
 import { Reveal } from './effects';
 import { DownloadButton } from './Downloads';
-import { GithubLink } from './GithubLink';
 import { Logo } from './Logo';
 
 export function FinalCTA() {
@@ -41,7 +40,6 @@ export function FinalCTA() {
             <DownloadButton size="xl" className="!py-5 !text-base sm:!text-lg">
               {t.cta.button}
             </DownloadButton>
-            <GithubLink className="btn btn-ghost w-full py-5 sm:w-auto" label={t.cta.github} />
           </div>
 
           <p className="mt-6 font-mono text-[0.7rem] tracking-wide text-[#6f7789]">{t.cta.meta}</p>

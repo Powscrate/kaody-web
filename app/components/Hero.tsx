@@ -6,7 +6,6 @@ import { Logo } from './Logo';
 import { DigitalRain } from './DigitalRain';
 import { HeroTerminal } from './HeroTerminal';
 import { DownloadButton } from './Downloads';
-import { GithubLink } from './GithubLink';
 import { Tilt, useReducedMotion } from './effects';
 import { asset } from '../lib/site';
 import { siteConfig } from '../../site.config';
@@ -110,7 +109,6 @@ export function Hero() {
 
           <div id="hero-cta" className="mt-6 flex flex-col gap-3 scroll-mt-24 sm:mt-8 sm:flex-row sm:items-center">
             <DownloadButton size="lg" className="w-full sm:w-auto" withMeta />
-            <GithubLink className="btn btn-ghost w-full sm:w-auto" />
           </div>
 
           <ul className="mt-4 flex flex-wrap sm:mt-6 items-center gap-x-2 gap-y-2 font-mono text-[0.72rem] text-[#8a93a6]">
@@ -149,7 +147,7 @@ export function Hero() {
                     width={738}
                     height={1600}
                     sizes="160px"
-                    className="h-auto w-full"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
               </div>
@@ -163,7 +161,7 @@ export function Hero() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[0.66rem] text-[#8a93a6]">
-            <span className="chip">GPL-3.0</span>
+            <span className="chip">v{siteConfig.version}</span>
             <span className="chip">
               <span className="size-1.5 rounded-full bg-[#3ddc84]" aria-hidden="true" />
               Android {siteConfig.minAndroid}+

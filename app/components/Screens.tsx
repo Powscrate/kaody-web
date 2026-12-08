@@ -115,7 +115,7 @@ export function Screens() {
                   height={1600}
                   loading={i < 3 ? 'eager' : 'lazy'}
                   decoding="async"
-                  className="h-auto w-full"
+                  className="h-full w-full object-cover object-top"
                 />
               </div>
             </div>

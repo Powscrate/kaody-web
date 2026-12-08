@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Landing page for Kaody — code editor, Linux terminal and AI agents for Android.",
-  "license": "GPL-3.0-or-later",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

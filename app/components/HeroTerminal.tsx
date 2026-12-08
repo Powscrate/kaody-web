@@ -3,23 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from './LocaleProvider';
 
-type Line = { kind: 'cmd' | 'out' | 'ok' | 'agent' | 'agentDim'; text: string };
+type Line = { kind: 'cmd' | 'out' | 'ok'; text: string };
 
 /** Tuned so the whole sequence lands in ~5.5 s, fast enough to hold attention. */
 const SPEED: Record<Line['kind'], number> = {
   cmd: 24,
   out: 4,
   ok: 6,
-  agent: 13,
-  agentDim: 5,
 };
 
 const HOLD_AFTER: Record<Line['kind'], number> = {
   cmd: 220,
   out: 55,
   ok: 150,
-  agent: 340,
-  agentDim: 90,
 };
 
 export function HeroTerminal() {
@@ -114,38 +110,13 @@ export function HeroTerminal() {
       );
     }
 
-    if (line.kind === 'ok') {
-      return (
-        <div key={index} className="flex gap-2 pl-5 text-[#3ddc84] sm:pl-6">
-          <span aria-hidden="true">✓</span>
-          <span>{text}</span>
-        </div>
-      );
-    }
-
-    if (line.kind === 'agent') {
-      return (
-        <div
-          key={index}
-          className="mt-2 flex items-start gap-2 rounded-md border border-[#6fe8ff]/15 bg-[#6fe8ff]/[0.04] px-2.5 py-1.5 text-[#cfe9f5] sm:ml-3"
-        >
-          <span className="mt-0.5 inline-block size-1.5 shrink-0 animate-pulse rounded-full bg-[#6fe8ff]" aria-hidden="true" />
-          <span className="min-w-0 break-words">
-            {text}
-            {isActive && <span className="cursor-block ml-0.5 bg-[#6fe8ff]" />}
-          </span>
-        </div>
-      );
-    }
-
     return (
-      <div key={index} className="ml-3 pl-3 text-[#8a93a6] sm:ml-6">
-        {text}
+      <div key={index} className="flex gap-2 pl-5 text-[#3ddc84] sm:pl-6">
+        <span aria-hidden="true">✓</span>
+        <span>{text}</span>
       </div>
     );
   };
-
-  const agentStarted = step >= 7;
 
   return (
     <div ref={wrapRef} className="terminal relative w-full" role="img" aria-label={t.hero.terminalAria}>
@@ -167,22 +138,8 @@ export function HeroTerminal() {
 
       {/* body */}
       <div className="terminal-body px-3.5 pb-3 pt-3 sm:px-5 sm:pb-4 sm:pt-4" aria-hidden="true">
-        <div className="min-h-[11.5rem] sm:min-h-[15rem]">{lines.map(renderLine)}</div>
+        <div className="min-h-[10.5rem] sm:min-h-[12.5rem]">{lines.map(renderLine)}</div>
 
-        {/* agent composer */}
-        <div
-          className={`mt-2 border-t border-dashed border-white/10 pt-2 transition-opacity duration-500 ${
-            agentStarted ? 'opacity-100' : 'opacity-0'
-          }`}
-        >
-          <div className="flex items-center gap-2">
-            <span className="text-[#6fe8ff]">›</span>
-            <span className="text-[#5b6475]">{t.terminal.input}</span>
-            <span className="ml-auto hidden items-center gap-1 rounded border border-white/10 px-1.5 py-px text-[0.6rem] text-[#6b7487] sm:inline-flex">
-              ⏎
-            </span>
-          </div>
-        </div>
       </div>
     </div>
   );

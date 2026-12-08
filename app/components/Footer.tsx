@@ -3,9 +3,8 @@
 import { useState } from 'react';
 import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
-import { GitHubIcon } from './CodeIcons';
 import { Reveal } from './effects';
-import { siteConfig } from '../../site.config';
+import { getDownloadUrl, siteConfig } from '../../site.config';
 
 type Panel = 'licenses' | 'privacy' | null;
 
@@ -43,23 +42,6 @@ export function Footer() {
             </a>
             <p className="mt-3 max-w-[26ch] font-mono text-[0.78rem] text-[#6f7789]">{t.footer.tagline}</p>
             <div className="mt-5 flex items-center gap-2">
-              <a
-                href={siteConfig.repoUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={`GitHub${t.a11y.external}`}
-                className="grid size-9 place-items-center rounded-lg border border-white/10 text-[#8a93a6] transition-colors hover:border-white/25 hover:text-[#e6e8ee]"
-              >
-                <GitHubIcon className="size-4" />
-              </a>
-              <a
-                href={siteConfig.licenseUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="chip hover:border-white/20 hover:text-[#c8cede]"
-              >
-                GPL-3.0
-              </a>
               <span className="chip">
                 <span className="size-1.5 rounded-full bg-[#3ddc84]" aria-hidden="true" />
                 Android {siteConfig.minAndroid}+
@@ -84,13 +66,8 @@ export function Footer() {
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.resources}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
               <li>
-                <a href={siteConfig.repoUrl} target="_blank" rel="noreferrer noopener" className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
-                  {t.footer.links.repo}
-                </a>
-              </li>
-              <li>
-                <a href={`${siteConfig.repoUrl}/releases`} target="_blank" rel="noreferrer noopener" className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
-                  {t.footer.links.releases}
+                <a href={getDownloadUrl()} download className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                  {t.footer.links.download}
                 </a>
               </li>
               <li>
@@ -104,11 +81,6 @@ export function Footer() {
           <nav aria-label={t.footer.legal}>
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.legal}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
-              <li>
-                <a href={siteConfig.licenseUrl} target="_blank" rel="noreferrer noopener" className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
-                  {t.footer.links.license}
-                </a>
-              </li>
               <li>
                 <button type="button" onClick={() => setPanel(panel === 'privacy' ? null : 'privacy')} aria-expanded={panel === 'privacy'} className="text-left text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
                   {t.footer.links.privacy}
@@ -125,7 +97,15 @@ export function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[0.7rem] text-[#5b6475]">{t.footer.copyright(2026)}</p>
+          <div className="space-y-1 font-mono text-[0.7rem] text-[#5b6475]">
+            <p>{t.footer.copyright(2026)}</p>
+            <p>
+              <button type="button" onClick={() => setPanel('licenses')} className="text-left underline decoration-white/15 underline-offset-2 hover:text-[#c8cede]">
+                {t.footer.thirdParty}
+              </button>{' '}
+              {t.footer.trademarks}
+            </p>
+          </div>
 
           <div className="flex items-center gap-4">
             <span className="hidden font-mono text-[0.68rem] text-[#4b5364] md:inline">{t.footer.builtWith}</span>

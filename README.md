@@ -38,8 +38,7 @@ export const siteConfig = {
   sha256: '000…000',                // ← paste the real digest here
   minAndroid: '8.0',
   arch: 'arm64',
-  repoUrl: 'https://github.com/Powscrate/terminix',
-  …                                 // licence, site URL
+  …                                 // site URL
 };
 ```
 
@@ -53,7 +52,8 @@ The checksum box on the page reads straight from this file, so the value shown, 
 can never drift apart. While `sha256` is all zeros the UI shows a clear **“placeholder checksum”** note;
 paste a real digest and that notice disappears automatically.
 
-> Hosting the APK elsewhere (e.g. GitHub Releases)? Set `downloadPath` to the absolute URL — the button
+> The APK is served directly from this site (`public/downloads/` is deployed, not git-ignored).
+> Hosting it elsewhere instead? Set `downloadPath` to the absolute URL — the button
 > follows it without code changes. If you host under a repository subpath, also set
 > `NEXT_PUBLIC_BASE_PATH` (see below).
 
@@ -100,15 +100,15 @@ images.
 
 | Section | Notes |
 | --- | --- |
-| Hero | Typewriter wordmark with blinking block cursor, canvas digital rain, auto-typing terminal demo, tilted phone |
+| Hero | Typewriter wordmark with blinking block cursor, canvas digital rain, auto-typing terminal demo (pkg / node / git clone), tilted Android phone mockup |
 | Trust strip | Language/tool marks in an infinite marquee |
 | Features | Six cards with hover gradient borders |
 | Git in 3 taps | Steps advance on scroll (and on tap), phone mockup |
-| AI agents | OpenCode (available) + Claude Code (coming soon), static agent TUI |
+| AI agents | OpenCode, Kilo Code, Cline (available, real logos in `AgentLogos.tsx`) + Claude Code (coming soon), static agent TUI |
 | Screenshots | Swipeable, scroll-snapped phone carousel |
 | Install | Three steps, SHA-256 box with copy button, requirements |
 | FAQ | Accessible accordion (`aria-expanded` + animated grid rows) |
-| Final CTA + footer | Large download button, GitHub, licence/privacy disclosures |
+| Final CTA + footer | Large download button, credits/privacy disclosures |
 
 ### Animation & performance choices
 
@@ -152,5 +152,7 @@ public/
 
 ## Licence
 
-The website code is part of the Kaody project and is released under **GPL-3.0**, matching the app.
-Screenshots, the Kaody name and the mark are © Kaody.
+Kaody is proprietary software — © 2026 Kaody, all rights reserved (`"license": "UNLICENSED"`).
+The app includes open-source components, credited in-app. Agent logos (OpenCode, Kilo Code, Cline,
+Claude) are trademarks of their respective owners; OpenCode/Cline/Claude marks come from Simple Icons
+(CC0) and the Kilo Code mark from the official Kilo-Org/kilocode repository.

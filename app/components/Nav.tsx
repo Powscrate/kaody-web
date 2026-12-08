@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
-import { GitHubIcon } from './CodeIcons';
 import { getDownloadUrl, siteConfig } from '../../site.config';
 
 const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'faq'] as const;
@@ -130,16 +129,6 @@ export function Nav() {
             <LangToggle className="hidden xs:flex sm:flex" />
 
             <a
-              href={siteConfig.repoUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="hidden size-9 items-center justify-center rounded-lg border border-white/10 text-[#8a93a6] transition-colors hover:border-white/25 hover:text-[#e6e8ee] sm:flex"
-              aria-label={`GitHub${t.a11y.external}`}
-            >
-              <GitHubIcon className="size-[1.05rem]" />
-            </a>
-
-            <a
               href={getDownloadUrl()}
               download
               className="btn btn-primary hidden !rounded-lg px-4 py-2.5 text-[0.84rem] sm:inline-flex"
@@ -204,15 +193,6 @@ export function Nav() {
 
           <div className="mt-4 flex items-center justify-between gap-3">
             <LangToggle />
-            <a
-              href={siteConfig.repoUrl}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="btn btn-ghost flex-1 py-3 text-[0.85rem]"
-            >
-              <GitHubIcon className="size-4" />
-              {t.nav.github}
-            </a>
           </div>
 
           <a href={getDownloadUrl()} download onClick={() => setOpen(false)} className="btn btn-primary mt-2 w-full py-4 text-base">
