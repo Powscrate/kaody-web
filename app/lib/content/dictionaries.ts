@@ -13,7 +13,7 @@ const en = {
   meta: {
     title: 'Kaody — Code editor, Linux terminal & AI agents for Android',
     description:
-      'A free Android app with a pro code editor, a real Linux terminal and free AI coding agents. Download the Kaody 1.0 APK — ~5 MB, Android 8.0+.',
+      'A free Android app with a pro code editor, a real Linux terminal and free AI coding agents. Download the Kaody 1.0 APK — 5.6 MB, Android 8.0+.',
   },
 
   a11y: {
@@ -51,7 +51,7 @@ const en = {
     tagline: 'Your code. Your space.',
     sub: 'A pro code editor, a real Linux terminal and free AI coding agents — on your Android phone.',
     download: 'Download APK',
-    trust: ['Free', 'No account', 'Android 8.0+', '~5 MB'],
+    trust: ['Free', 'No account', 'Android 8.0+', '5.6 MB'],
     terminalAria: 'Animated terminal: install Node.js and Git, then clone a repository over SSH',
   },
 
@@ -147,7 +147,7 @@ const en = {
 
   agents: {
     eyebrow: 'AI agents',
-    title: 'Coding agents, already in the box',
+    title: 'Free coding agents, already in the box',
     sub: 'No API keys to hunt for, no second app. OpenCode is built in; Kilo Code and Cline install automatically in one tap — Kaody sets up a Debian environment and Node.js for you. Describe the change and watch it work in the shared workspace.',
     available: 'Available',
     free: 'Free',
@@ -207,12 +207,14 @@ const en = {
     title: 'Take a look around',
     sub: 'Straight from a 6-inch phone: the editor, the shell, split view, Git, agents and themes.',
     slides: [
+      { file: 'onboard_first_screen', label: 'Onboarding' },
       { file: 'editor', label: 'Editor' },
       { file: 'terminal', label: 'Terminal' },
       { file: 'side', label: 'Files & sessions' },
+      { file: 'git', label: 'Connect Github' },
       { file: 'command_palette', label: 'Command palette' },
       { file: 'packages', label: 'Packages' },
-      { file: 'theme', label: 'Themes' },
+      { file: 'theme', label: '+50 Themes' },
     ],
     swipe: 'Swipe to browse',
   },
@@ -246,7 +248,7 @@ const en = {
       hint: 'Compare with sha256sum kaody-1.0.0.apk on your computer before installing.',
     },
     reqTitle: 'Requirements',
-    reqs: ['Android 8.0 (Oreo) or newer', 'arm64 device recommended', '~5 MB download'],
+    reqs: ['Android 8.0 (Oreo) or newer', 'arm64 device recommended', '5.6 MB download'],
   },
 
   faq: {
@@ -288,7 +290,7 @@ const en = {
     title: 'Download Kaody 1.0',
     sub: 'Free, no account. Your code stays on your phone.',
     button: 'Download Kaody 1.0',
-    meta: 'v1.0.0 · ~5 MB · Android 8.0+ · Direct download',
+    meta: 'v1.0.0 · 5.6 MB · Android 8.0+ · Direct download',
   },
 
   footer: {
@@ -315,7 +317,7 @@ const en = {
     copyright: (year: number) => `© ${year} Kaody. All rights reserved.`,
     thirdParty: 'Includes open-source components (see in-app credits).',
     trademarks: 'Agent logos are trademarks of their respective owners.',
-    builtWith: 'Built with Next.js · Served as a static site',
+    builtWith: 'VITA MALAGASY',
   },
 };
 
@@ -324,7 +326,7 @@ const fr: Dictionary = {
   meta: {
     title: 'Kaody — Éditeur de code, terminal Linux et agents IA pour Android',
     description:
-      'Une app Android gratuite : éditeur de code pro, vrai terminal Linux et agents IA gratuits. Téléchargez l’APK Kaody 1.0 — ~5 Mo, Android 8.0+.',
+      'Une app Android gratuite : éditeur de code pro, vrai terminal Linux et agents IA gratuits. Téléchargez l’APK Kaody 1.0 — 4.4 Mo, Android 8.0+.',
   },
 
   a11y: {
@@ -362,7 +364,7 @@ const fr: Dictionary = {
     tagline: 'Votre code. Votre espace.',
     sub: 'Un éditeur de code pro, un vrai terminal Linux et des agents IA gratuits — sur votre téléphone Android.',
     download: 'Télécharger l’APK',
-    trust: ['Gratuit', 'Sans compte', 'Android 8.0+', '~5 Mo'],
+    trust: ['Gratuit', 'Sans compte', 'Android 8.0+', '4.4 Mo'],
     terminalAria: 'Terminal animé : installation de Node.js et Git, puis clonage d’un dépôt en SSH',
   },
 
@@ -458,7 +460,7 @@ const fr: Dictionary = {
 
   agents: {
     eyebrow: 'Agents IA',
-    title: 'Des agents de code, déjà inclus',
+    title: 'Des agents de code gratuits, déjà inclus',
     sub: 'Pas de clé API à chercher, pas de seconde app. OpenCode est intégré ; Kilo Code et Cline s’installent automatiquement en un geste — Kaody prépare pour vous un environnement Debian et Node.js. Décrivez le changement, regardez-le travailler dans l’espace partagé.',
     available: 'Disponible',
     free: 'Gratuit',
@@ -518,12 +520,14 @@ const fr: Dictionary = {
     title: 'Jetez un œil',
     sub: 'Directement depuis un téléphone de 6 pouces : l’éditeur, le shell, la vue partagée, Git, les agents et les thèmes.',
     slides: [
+      { file: 'onboard_first_screen', label: 'Onboard' },
       { file: 'editor', label: 'Éditeur' },
       { file: 'terminal', label: 'Terminal' },
       { file: 'side', label: 'Fichiers et sessions' },
+      { file: 'git', label: 'Connecter Github' },
       { file: 'command_palette', label: 'Palette de commandes' },
       { file: 'packages', label: 'Paquets' },
-      { file: 'theme', label: 'Thèmes' },
+      { file: 'theme', label: '+50 Thèmes' },
     ],
     swipe: 'Glissez pour parcourir',
   },
@@ -599,7 +603,7 @@ const fr: Dictionary = {
     title: 'Télécharger Kaody 1.0',
     sub: 'Gratuit, sans compte. Votre code reste sur votre téléphone.',
     button: 'Télécharger Kaody 1.0',
-    meta: 'v1.0.0 · ~5 Mo · Android 8.0+ · Téléchargement direct',
+    meta: 'v1.0.0 · 4.4 Mo · Android 8.0+ · Téléchargement direct',
   },
 
   footer: {
@@ -626,7 +630,7 @@ const fr: Dictionary = {
     copyright: (year: number) => `© ${year} Kaody. Tous droits réservés.`,
     thirdParty: 'Inclut des composants open source (voir les crédits dans l’app).',
     trademarks: 'Les logos des agents sont des marques de leurs propriétaires respectifs.',
-    builtWith: 'Réalisé avec Next.js · Hébergé en statique',
+    builtWith: 'VITA MALAGASY',
   },
 };
 

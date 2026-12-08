@@ -138,7 +138,7 @@ export function GitFlow() {
           <div className="phone relative">
             <div className="phone-screen">
               <img
-                src={asset('/images/screenshots/side.jpeg')}
+                src={asset('/images/screenshots/git.jpeg')}
                 alt={t.a11y.screenshot(t.screens.slides[2].label)}
                 width={738}
                 height={1600}
