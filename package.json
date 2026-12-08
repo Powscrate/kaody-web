@@ -2,7 +2,7 @@
   "name": "kaody-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page for Kaody — code editor, Linux terminal and AI agents for Android.",
+  "description": "Landing page for Kaody \u2014 code editor, Linux terminal and AI agents for Android.",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
@@ -10,7 +10,8 @@
     "build:pages": "GITHUB_PAGES=true next build",
     "start": "npx serve@latest out",
     "lint": "next lint",
-    "shots": "node scripts/screenshots.mjs"
+    "shots": "node scripts/screenshots.mjs",
+    "dev:clean": "rm -rf .next && next dev"
   },
   "dependencies": {
     "motion": "^12.23.24",
