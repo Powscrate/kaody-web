@@ -21,9 +21,9 @@ export const siteConfig = {
   /** Public path of the APK (relative to the site root, or a full URL). */
   downloadPath: '/downloads/kaody-1.0.0.apk',
   /** Shown next to the button, e.g. "~9 MB". */
-  fileSize: '4.6 MB',
+  fileSize: '5.6 MB',
   /** Bytes — used by JSON-LD `fileSize`. */
-  fileSizeBytes: 4_633_770,
+  fileSizeBytes: 5_875_468,
 
   /**
    * SHA-256 of the published APK.
@@ -31,7 +31,7 @@ export const siteConfig = {
    * verifies against a fake hash. Replace it with the real digest to remove
    * the "placeholder" note automatically.
    */
-  sha256: 'f11ebd395bbcff214d2fc4f3bb4109e315043c7392984ee7f429ada8e79f7dfe',
+  sha256: 'ae592f49a73948a9786c3c2d9dcc1e883be3774b68df0d97804b4e7fe0724131',
 
   minAndroid: '8.0',
   arch: 'arm64',
