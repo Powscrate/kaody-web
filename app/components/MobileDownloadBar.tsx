@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale } from './LocaleProvider';
 import { DownloadIcon } from './Downloads';
-import { downloadUrl, siteConfig } from '../../site.config';
+import { getDownloadUrl, siteConfig } from '../../site.config';
 
 /**
  * On phones the CTA must never be more than a thumb away: a compact bar slides
@@ -50,7 +50,7 @@ export function MobileDownloadBar() {
           </p>
         </div>
         <a
-          href={downloadUrl}
+          href={getDownloadUrl()}
           download
           tabIndex={show ? 0 : -1}
           className="btn btn-primary shrink-0 !rounded-lg px-4 py-3 text-[0.85rem]"

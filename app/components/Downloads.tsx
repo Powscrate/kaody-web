@@ -2,7 +2,7 @@
 
 import { useLocale } from './LocaleProvider';
 import { Magnetic } from './effects';
-import { downloadUrl, siteConfig } from '../../site.config';
+import { getDownloadUrl, siteConfig } from '../../site.config';
 
 function DownloadGlyph({ className = 'size-4' }: { className?: string }) {
   return (
@@ -42,7 +42,7 @@ export function DownloadButton({ children, className = '', size = 'md', withMeta
     <Magnetic strength={size === 'xl' ? 0.12 : 0.18} className="inline-flex w-full sm:w-auto">
       <a
         id={id}
-        href={downloadUrl}
+        href={getDownloadUrl()}
         download
         className={`btn btn-primary group ${sizes[size]} ${className}`}
         data-analytics="download-apk"

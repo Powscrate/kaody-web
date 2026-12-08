@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
 import { GitHubIcon } from './CodeIcons';
-import { downloadUrl, siteConfig } from '../../site.config';
+import { getDownloadUrl, siteConfig } from '../../site.config';
 
 const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'faq'] as const;
 
@@ -140,7 +140,7 @@ export function Nav() {
             </a>
 
             <a
-              href={downloadUrl}
+              href={getDownloadUrl()}
               download
               className="btn btn-primary hidden !rounded-lg px-4 py-2.5 text-[0.84rem] sm:inline-flex"
             >
@@ -215,7 +215,7 @@ export function Nav() {
             </a>
           </div>
 
-          <a href={downloadUrl} download onClick={() => setOpen(false)} className="btn btn-primary mt-2 w-full py-4 text-base">
+          <a href={getDownloadUrl()} download onClick={() => setOpen(false)} className="btn btn-primary mt-2 w-full py-4 text-base">
             {t.hero.download} — v{siteConfig.version}
           </a>
           <p className="mt-1 text-center font-mono text-[0.68rem] text-[#8a93a6]">

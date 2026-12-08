@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { dictionaries } from './lib/content/dictionaries';
-import { absoluteDownloadUrl, siteConfig } from '../site.config';
+import { getAbsoluteDownloadUrl, siteConfig } from '../site.config';
 
 const en = dictionaries.en;
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -89,8 +89,8 @@ const jsonLd = {
   operatingSystem: 'Android 8.0+',
   softwareVersion: siteConfig.version,
   fileSize: `${(siteConfig.fileSizeBytes / 1_000_000).toFixed(1)} MB`,
-  downloadUrl: absoluteDownloadUrl,
-  installUrl: absoluteDownloadUrl,
+  downloadUrl: getAbsoluteDownloadUrl(),
+  installUrl: getAbsoluteDownloadUrl(),
   datePublished: siteConfig.releaseDate,
   description:
     'Kaody is a free, open-source Android app combining a professional code editor, a real Linux terminal and free AI coding agents (OpenCode built in).',
