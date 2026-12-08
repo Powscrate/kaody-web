@@ -311,6 +311,7 @@ const en = {
       download: 'Download APK',
       licenses: 'Licenses & credits',
       privacy: 'Privacy',
+      terms: 'Terms of use',
     },
     licensesTitle: 'Licenses & credits',
     licensesBody:
@@ -318,6 +319,9 @@ const en = {
     privacyTitle: 'Privacy',
     privacyBody:
       'This website uses no cookies, trackers or third-party analytics. The app keeps your files on your device; AI agents only reach the provider you choose.',
+    termsTitle: 'Terms of use',
+    termsBody:
+      'Kaody is proprietary software © 2026 Powscrate. You may install and use it on devices you own or control, for personal use. You may not resell, redistribute, modify, reverse engineer or repackage it, or remove its notices. Open-source components keep their own licences (see Licences & credits). The app is provided "as is", without warranty, and liability is limited to the extent the law allows. These terms are governed by the law of Madagascar. Questions: tantelygasikara@gmail.com.',
     notFound: 'Page not found',
     copyright: (year: number) => `© ${year} Kaody. All rights reserved.`,
     thirdParty: 'Includes open-source components (see in-app credits).',
@@ -629,6 +633,7 @@ const fr: Dictionary = {
       download: 'Télécharger l’APK',
       licenses: 'Licences et crédits',
       privacy: 'Confidentialité',
+      terms: 'Conditions d’utilisation',
     },
     licensesTitle: 'Licences et crédits',
     licensesBody:
@@ -636,6 +641,9 @@ const fr: Dictionary = {
     privacyTitle: 'Confidentialité',
     privacyBody:
       'Ce site n’utilise ni cookie, ni traqueur, ni outil d’analyse tiers. L’app conserve vos fichiers sur votre appareil ; les agents IA ne joignent que le fournisseur que vous choisissez.',
+    termsTitle: 'Conditions d’utilisation',
+    termsBody:
+      'Kaody est un logiciel propriétaire © 2026 Powscrate. Vous pouvez l’installer et l’utiliser sur les appareils que vous possédez ou contrôlez, pour un usage personnel. Vous ne pouvez pas le revendre, le redistribuer, le modifier, le désosser ni le réempaqueter, ni supprimer ses mentions. Les composants open source conservent leurs propres licences (voir Licences et crédits). L’application est fournie « en l’état », sans garantie, et la responsabilité est limitée dans la mesure permise par le droit. Ces conditions sont régies par le droit de Madagascar. Questions : tantelygasikara@gmail.com.',
     notFound: 'Page introuvable',
     copyright: (year: number) => `© ${year} Kaody. Tous droits réservés.`,
     thirdParty: 'Inclut des composants open source (voir les crédits dans l’app).',

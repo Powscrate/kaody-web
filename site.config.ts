@@ -26,7 +26,7 @@ export const siteConfig = {
   /** Shown next to the button, e.g. "~9 MB". */
   fileSize: '5.6 MB',
   /** Bytes — used by JSON-LD `fileSize`. */
-  fileSizeBytes: 5_875_468,
+  fileSizeBytes: 5_880_012,
 
   /**
    * SHA-256 of the published APK.
@@ -34,7 +34,7 @@ export const siteConfig = {
    * verifies against a fake hash. Replace it with the real digest to remove
    * the "placeholder" note automatically.
    */
-  sha256: 'ae592f49a73948a9786c3c2d9dcc1e883be3774b68df0d97804b4e7fe0724131',
+  sha256: '86d5e4a45cceddbec3b7b32b15c339147483f7108a50899706438efc963f4a3e',
 
   minAndroid: '8.0',
   arch: 'arm64',

@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 import { Reveal } from './effects';
 import { getDownloadUrl, siteConfig } from '../../site.config';
 
-type Panel = 'licenses' | 'privacy' | null;
+type Panel = 'licenses' | 'privacy' | 'terms' | null;
 
 export function Footer() {
   const { t, locale, setLocale } = useLocale();
@@ -91,6 +91,11 @@ export function Footer() {
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.legal}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
               <li>
+                <button type="button" onClick={() => setPanel(panel === 'terms' ? null : 'terms')} aria-expanded={panel === 'terms'} className="text-left text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                  {t.footer.links.terms}
+                </button>
+              </li>
+              <li>
                 <button type="button" onClick={() => setPanel(panel === 'privacy' ? null : 'privacy')} aria-expanded={panel === 'privacy'} className="text-left text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
                   {t.footer.links.privacy}
                 </button>
@@ -103,6 +108,7 @@ export function Footer() {
         <div className="mt-8 space-y-3">
           {panel === 'licenses' && <Legal title={t.footer.licensesTitle} body={t.footer.licensesBody} />}
           {panel === 'privacy' && <Legal title={t.footer.privacyTitle} body={t.footer.privacyBody} />}
+          {panel === 'terms' && <Legal title={t.footer.termsTitle} body={t.footer.termsBody} />}
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-white/[0.06] pt-6 sm:flex-row sm:items-center sm:justify-between">
