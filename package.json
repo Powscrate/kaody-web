@@ -1,0 +1,30 @@
+{
+  "name": "kaody-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for Kaody — code editor, Linux terminal and AI agents for Android.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "GITHUB_PAGES=true next build",
+    "start": "npx serve@latest out",
+    "lint": "next lint",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "motion": "^12.23.24",
+    "next": "15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.14",
+    "typescript": "^5.7.3"
+  }
+}
