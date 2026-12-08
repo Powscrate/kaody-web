@@ -17,8 +17,10 @@ export function Screens() {
     if (!rail) return;
     const child = rail.children[i] as HTMLElement | undefined;
     if (!child) return;
+    const center = child.offsetLeft - rail.offsetLeft - (rail.clientWidth - child.clientWidth) / 2;
+    // Never overscroll to the left: the first slide should sit flush with the gutter.
     rail.scrollTo({
-      left: child.offsetLeft - rail.offsetLeft - (rail.clientWidth - child.clientWidth) / 2,
+      left: Math.max(0, center),
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   }, []);
@@ -97,7 +99,7 @@ export function Screens() {
 
       <div
         ref={railRef}
-        className="rail relative mt-6"
+        className="rail relative mt-6 [&>:first-child]:scroll-ms-5"
         role="region"
         aria-label={t.a11y.carousel}
         tabIndex={0}

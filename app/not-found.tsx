@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { dictionaries } from './lib/content/dictionaries';
+import { asset } from './lib/site';
 import { Logo } from './components/Logo';
 
 export const metadata = { title: '404' };
@@ -16,9 +16,9 @@ export default function NotFound() {
         <p className="mx-auto mt-3 max-w-sm font-mono text-sm text-[#8a93a6]">
           $ cd /&nbsp;→ file not found. <span className="text-[#3ddc84]">Try the home page.</span>
         </p>
-        <Link href="/" className="btn btn-primary mt-8">
+        <a href={`${asset('/')}`} className="btn btn-primary mt-8">
           cd ~
-        </Link>
+        </a>
       </div>
     </main>
   );

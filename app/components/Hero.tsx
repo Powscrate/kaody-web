@@ -108,8 +108,8 @@ export function Hero() {
 
           <p className="lead mt-5 text-[1rem] sm:mt-6 sm:text-[1.02rem]">{t.hero.sub}</p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center">
-            <DownloadButton id="hero-cta" size="lg" className="w-full sm:w-auto" withMeta />
+          <div id="hero-cta" className="mt-6 flex flex-col gap-3 scroll-mt-24 sm:mt-8 sm:flex-row sm:items-center">
+            <DownloadButton size="lg" className="w-full sm:w-auto" withMeta />
             <GithubLink className="btn btn-ghost w-full sm:w-auto" />
           </div>
 

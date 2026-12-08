@@ -17,10 +17,13 @@ export function MobileDownloadBar() {
     const onScroll = () => {
       const heroCta = document.getElementById('hero-cta');
       const footer = document.querySelector('footer');
-      // Only appear once the header CTA has also scrolled away, so the two never stack.
-      const pastHero = heroCta ? heroCta.getBoundingClientRect().bottom < -40 : window.scrollY > 700;
-      const atFooter = footer ? footer.getBoundingClientRect().top < window.innerHeight * 0.92 : false;
-      setShow(pastHero && !atFooter);
+      // Appear once the hero CTA has scrolled past (so the two never stack) …
+      const pastHero = heroCta ? heroCta.getBoundingClientRect().bottom < 0 : window.scrollY > 700;
+      // … and retract at the final CTA band + footer, which carry their own buttons.
+      const ctaBand = document.querySelector('section[aria-labelledby="cta-title"]');
+      const nearEnd = (ctaBand?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.9 ||
+        (footer?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.95;
+      setShow(pastHero && !nearEnd);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
