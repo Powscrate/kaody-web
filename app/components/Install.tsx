@@ -7,7 +7,7 @@ import { Reveal } from './effects';
 import { DownloadButton } from './Downloads';
 import { apkFileName, isPlaceholderChecksum, siteConfig } from '../../site.config';
 
-function CopyButton({ value, labels, label }: { value: string; labels: { copy: string; copied: string }; label: string }) {
+export function CopyButton({ value, labels, label }: { value: string; labels: { copy: string; copied: string }; label: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 

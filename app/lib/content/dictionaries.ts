@@ -40,6 +40,7 @@ const en = {
     screens: 'Screenshots',
     install: 'Install',
     faq: 'FAQ',
+    support: 'Support',
     download: 'Download',
   },
 
@@ -290,6 +291,34 @@ const en = {
     ],
   },
 
+  support: {
+    eyebrow: 'Support Kaody',
+    title: 'Keep it free',
+    sub: 'Kaody is free and will stay free. If it saves you time, you can help cover its development — no account, no subscription, no obligation.',
+    mvola: {
+      title: 'Mvola',
+      note: 'Fastest from a Malagasy number. Add “Kaody” as the reason.',
+      numberLabel: 'Number',
+      holderLabel: 'Account holder',
+      copy: 'Copy number',
+      copied: 'Copied',
+    },
+    bank: {
+      title: 'Bank transfer',
+      note: 'For larger or international transfers. Transfer fees are paid by the sender.',
+      holderLabel: 'Account holder',
+      bankLabel: 'Bank',
+      branchLabel: 'Branch',
+      ibanLabel: 'IBAN',
+      accountLabel: 'Account / RIB',
+      bicLabel: 'BIC (SWIFT)',
+      currencyLabel: 'Currency',
+      copy: 'Copy IBAN',
+      copied: 'Copied',
+    },
+    question: 'Questions about donations or licensing?',
+  },
+
   cta: {
     title: 'Download Kaody 1.0',
     sub: 'Free, no account. Your code stays on your phone.',
@@ -312,6 +341,7 @@ const en = {
       licenses: 'Licenses & credits',
       privacy: 'Privacy',
       terms: 'Terms of use',
+      support: 'Support Kaody',
     },
     licensesTitle: 'Licenses & credits',
     licensesBody:
@@ -362,6 +392,7 @@ const fr: Dictionary = {
     screens: 'Captures',
     install: 'Installer',
     faq: 'FAQ',
+    support: 'Soutenir',
     download: 'Télécharger',
   },
 
@@ -612,6 +643,34 @@ const fr: Dictionary = {
     ],
   },
 
+  support: {
+    eyebrow: 'Soutenir Kaody',
+    title: 'Garder Kaody gratuit',
+    sub: 'Kaody est gratuit et le restera. Si l’app vous fait gagner du temps, vous pouvez aider à couvrir son développement — sans compte, sans abonnement, sans obligation.',
+    mvola: {
+      title: 'Mvola',
+      note: 'Le plus rapide depuis un numéro malgache. Indiquez « Kaody » comme motif.',
+      numberLabel: 'Numéro',
+      holderLabel: 'Titulaire',
+      copy: 'Copier le numéro',
+      copied: 'Copié',
+    },
+    bank: {
+      title: 'Virement bancaire',
+      note: 'Pour les montants plus importants ou depuis l’étranger. Les frais sont à la charge de l’expéditeur.',
+      holderLabel: 'Titulaire',
+      bankLabel: 'Banque',
+      branchLabel: 'Agence',
+      ibanLabel: 'IBAN',
+      accountLabel: 'Compte / RIB',
+      bicLabel: 'BIC (SWIFT)',
+      currencyLabel: 'Devise',
+      copy: 'Copier l’IBAN',
+      copied: 'Copié',
+    },
+    question: 'Une question sur les dons ou les licences ?',
+  },
+
   cta: {
     title: 'Télécharger Kaody 1.0',
     sub: 'Gratuit, sans compte. Votre code reste sur votre téléphone.',
@@ -634,6 +693,7 @@ const fr: Dictionary = {
       licenses: 'Licences et crédits',
       privacy: 'Confidentialité',
       terms: 'Conditions d’utilisation',
+      support: 'Soutenir Kaody',
     },
     licensesTitle: 'Licences et crédits',
     licensesBody:

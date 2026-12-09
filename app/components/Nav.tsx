@@ -5,7 +5,7 @@ import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
 import { getDownloadUrl, siteConfig } from '../../site.config';
 
-const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'faq'] as const;
+const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'faq', 'support'] as const;
 
 export function Nav() {
   const { t, locale, setLocale } = useLocale();

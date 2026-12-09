@@ -75,6 +75,11 @@ export function Footer() {
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.resources}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
               <li>
+                <a href="#support" className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                  {t.footer.links.support}
+                </a>
+              </li>
+              <li>
                 <a href={getDownloadUrl()} download className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
                   {t.footer.links.download}
                 </a>

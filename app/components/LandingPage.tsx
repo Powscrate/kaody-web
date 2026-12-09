@@ -10,6 +10,7 @@ import { Agents } from './Agents';
 import { Screens } from './Screens';
 import { Install } from './Install';
 import { FAQ } from './FAQ';
+import { Support } from './Support';
 import { FinalCTA } from './FinalCTA';
 import { Footer } from './Footer';
 import { MobileDownloadBar } from './MobileDownloadBar';
@@ -40,6 +41,7 @@ export function LandingPage() {
         <Screens />
         <Install />
         <FAQ />
+        <Support />
         <FinalCTA />
       </main>
       <Footer />

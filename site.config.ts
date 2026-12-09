@@ -18,6 +18,26 @@ export const siteConfig = {
   /** Public contact address for feedback and support (website only for now). */
   contactEmail: 'tantelygasikara@gmail.com',
 
+  /**
+   * Optional ways to support development. Shown on the site and mirrored in
+   * the app's Support screen. Never required to use Kaody.
+   */
+  support: {
+    mvola: {
+      holder: 'Veronique',
+      number: '+261 34 37 750 58',
+    },
+    bank: {
+      holder: 'MAMPIONOTIAKO TANTELY ETIENNE',
+      bank: 'BRED Madagasikara BP',
+      branch: 'Toamasina — Avenue de l’Indépendance',
+      iban: 'MG46 0000 8004 9005 0030 2537 629',
+      account: '00008 00490 05003025376 29',
+      bic: 'BFAVMGMGXXX',
+      currency: 'MGA (ariary)',
+    },
+  },
+
   version: '1.0.0',
   releaseDate: '2026-12-08',
 
@@ -26,7 +46,7 @@ export const siteConfig = {
   /** Shown next to the button, e.g. "~9 MB". */
   fileSize: '5.6 MB',
   /** Bytes — used by JSON-LD `fileSize`. */
-  fileSizeBytes: 5_880_012,
+  fileSizeBytes: 5_884_564,
 
   /**
    * SHA-256 of the published APK.
@@ -34,7 +54,7 @@ export const siteConfig = {
    * verifies against a fake hash. Replace it with the real digest to remove
    * the "placeholder" note automatically.
    */
-  sha256: '86d5e4a45cceddbec3b7b32b15c339147483f7108a50899706438efc963f4a3e',
+  sha256: 'e33958969ec4e3e655180f4d20a928964e037eead1d2ef65584c9188443f30ab',
 
   minAndroid: '8.0',
   arch: 'arm64',
