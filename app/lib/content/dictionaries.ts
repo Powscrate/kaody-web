@@ -297,6 +297,7 @@ const en = {
     sub: 'Kaody is free and will stay free. If it saves you time, you can help cover its development — no account, no subscription, no obligation.',
     mvola: {
       title: 'Mvola',
+      hint: 'Number and account holder',
       note: 'Fastest from a Malagasy number. Add “Kaody” as the reason.',
       numberLabel: 'Number',
       holderLabel: 'Account holder',
@@ -305,6 +306,7 @@ const en = {
     },
     bank: {
       title: 'Bank transfer',
+      hint: 'IBAN, BIC and account details',
       note: 'For larger or international transfers. Transfer fees are paid by the sender.',
       holderLabel: 'Account holder',
       bankLabel: 'Bank',
@@ -317,6 +319,8 @@ const en = {
       copied: 'Copied',
     },
     question: 'Questions about donations or licensing?',
+    show: 'Details',
+    hide: 'Close',
   },
 
   cta: {
@@ -649,6 +653,7 @@ const fr: Dictionary = {
     sub: 'Kaody est gratuit et le restera. Si l’app vous fait gagner du temps, vous pouvez aider à couvrir son développement — sans compte, sans abonnement, sans obligation.',
     mvola: {
       title: 'Mvola',
+      hint: 'Numéro et titulaire',
       note: 'Le plus rapide depuis un numéro malgache. Indiquez « Kaody » comme motif.',
       numberLabel: 'Numéro',
       holderLabel: 'Titulaire',
@@ -657,6 +662,7 @@ const fr: Dictionary = {
     },
     bank: {
       title: 'Virement bancaire',
+      hint: 'IBAN, BIC et coordonnées du compte',
       note: 'Pour les montants plus importants ou depuis l’étranger. Les frais sont à la charge de l’expéditeur.',
       holderLabel: 'Titulaire',
       bankLabel: 'Banque',
@@ -669,6 +675,8 @@ const fr: Dictionary = {
       copied: 'Copié',
     },
     question: 'Une question sur les dons ou les licences ?',
+    show: 'Détails',
+    hide: 'Fermer',
   },
 
   cta: {
