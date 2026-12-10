@@ -2,7 +2,7 @@
   "name": "kaody-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page for Kaody \u2014 code editor, Linux terminal and AI agents for Android.",
+  "description": "Landing page for Kaody — code editor, Linux terminal and AI agents for Android.",
   "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
@@ -14,6 +14,7 @@
     "dev:clean": "rm -rf .next && next dev"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "motion": "^12.23.24",
     "next": "15.5.29",
     "react": "^19.3.1",

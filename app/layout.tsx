@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { dictionaries } from './lib/content/dictionaries';
 import { getAbsoluteDownloadUrl, siteConfig } from '../site.config';
+import { Analytics } from '@vercel/analytics/next';
 
 const en = dictionaries.en;
 const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -140,7 +141,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
