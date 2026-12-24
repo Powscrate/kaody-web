@@ -58,6 +58,18 @@ export const siteConfig = {
 
   minAndroid: '8.0',
   arch: 'arm64',
+
+  /**
+   * Supabase project that stores one row per APK download click.
+   * Both values are public by design (the key is a publishable client key):
+   * RLS on `public.apk_downloads` allows INSERT only, so visitors can record
+   * a click but can never read, change or delete rows. Setup SQL lives in
+   * `supabase/apk_downloads.sql`.
+   */
+  supabase: {
+    url: (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://zznotveykpwgxxcswbfh.supabase.co').replace(/\/$/, ''),
+    publishableKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_mPfC1wD3ss0GvzGFDUFWDw_GwjHHCeH',
+  },
 } as const;
 
 const PLACEHOLDER_SHA = /^0+$/;

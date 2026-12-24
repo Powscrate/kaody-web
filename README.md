@@ -94,6 +94,20 @@ work from `https://<user>.github.io/<repo>/`. For a custom domain (or root hosti
 `.apk` MIME type (`application/vnd.android.package-archive`) and long-lived cache headers for fonts and
 images.
 
+### Download counts
+
+Every download click is sent to Supabase (`public.apk_downloads`), one row per click, plus the
+`apk_download` custom event in Vercel Web Analytics. To set it up:
+
+1. Run [`supabase/apk_downloads.sql`](supabase/apk_downloads.sql) once in the Supabase SQL editor.
+2. The project URL and publishable key live in `site.config.ts` (they are public by design). Optional
+   overrides: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Count with the queries at the bottom of the SQL file. RLS only allows `insert` for `anon`, so
+   nobody can read, change or delete rows with the key shipped to the browser.
+
+These are click counts, not confirmed completed downloads. Analytics failures never block the
+download link.
+
 ---
 
 ## What's on the page
