@@ -37,7 +37,7 @@ export function FinalCTA() {
           <p className="mx-auto mt-3 max-w-md text-[0.95rem] text-[#9aa3b5]">{t.cta.sub}</p>
 
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-            <DownloadButton size="xl" className="!py-5 !text-base sm:!text-lg">
+            <DownloadButton size="xl" className="!py-5 !text-base sm:!text-lg" source="final_cta">
               {t.cta.button}
             </DownloadButton>
           </div>

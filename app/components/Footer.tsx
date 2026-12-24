@@ -5,6 +5,7 @@ import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
 import { Reveal } from './effects';
 import { getDownloadUrl, siteConfig } from '../../site.config';
+import { trackDownload } from '../lib/analytics';
 
 type Panel = 'licenses' | 'privacy' | 'terms' | null;
 
@@ -80,7 +81,12 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href={getDownloadUrl()} download className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                <a
+                  href={getDownloadUrl()}
+                  download
+                  onClick={() => trackDownload('footer')}
+                  className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]"
+                >
                   {t.footer.links.download}
                 </a>
               </li>

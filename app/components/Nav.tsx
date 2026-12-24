@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
 import { getDownloadUrl, siteConfig } from '../../site.config';
+import { trackDownload } from '../lib/analytics';
 
 const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'faq', 'support'] as const;
 
@@ -131,6 +132,7 @@ export function Nav() {
             <a
               href={getDownloadUrl()}
               download
+              onClick={() => trackDownload('nav')}
               className="btn btn-primary hidden !rounded-lg px-4 py-2.5 text-[0.84rem] sm:inline-flex"
             >
               <span>{t.nav.download}</span>
@@ -195,7 +197,15 @@ export function Nav() {
             <LangToggle />
           </div>
 
-          <a href={getDownloadUrl()} download onClick={() => setOpen(false)} className="btn btn-primary mt-2 w-full py-4 text-base">
+          <a
+            href={getDownloadUrl()}
+            download
+            onClick={() => {
+              trackDownload('mobile_menu');
+              setOpen(false);
+            }}
+            className="btn btn-primary mt-2 w-full py-4 text-base"
+          >
             {t.hero.download} — v{siteConfig.version}
           </a>
           <p className="mt-1 text-center font-mono text-[0.68rem] text-[#8a93a6]">

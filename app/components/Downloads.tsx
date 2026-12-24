@@ -3,6 +3,7 @@
 import { useLocale } from './LocaleProvider';
 import { Magnetic } from './effects';
 import { getDownloadUrl, siteConfig } from '../../site.config';
+import { trackDownload } from '../lib/analytics';
 
 function DownloadGlyph({ className = 'size-4' }: { className?: string }) {
   return (
@@ -24,13 +25,15 @@ type Props = {
   /** Shows the file name / version under the label. */
   withMeta?: boolean;
   id?: string;
+  /** Where the click came from, shown in the analytics dashboard. */
+  source?: string;
 };
 
 /**
  * Primary download button. Magnetic on pointer devices, honest about the
  * file name on mobile, and driven entirely by site.config.ts.
  */
-export function DownloadButton({ children, className = '', size = 'md', withMeta = false, id }: Props) {
+export function DownloadButton({ children, className = '', size = 'md', withMeta = false, id, source = 'button' }: Props) {
   const { t } = useLocale();
   const sizes = {
     md: 'text-[0.95rem] px-5 py-3.5',
@@ -44,6 +47,7 @@ export function DownloadButton({ children, className = '', size = 'md', withMeta
         id={id}
         href={getDownloadUrl()}
         download
+        onClick={() => trackDownload(source)}
         className={`btn btn-primary group ${sizes[size]} ${className}`}
         data-analytics="download-apk"
       >

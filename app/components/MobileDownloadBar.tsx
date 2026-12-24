@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useLocale } from './LocaleProvider';
 import { DownloadIcon } from './Downloads';
 import { getDownloadUrl, siteConfig } from '../../site.config';
+import { trackDownload } from '../lib/analytics';
 
 /**
  * On phones the CTA must never be more than a thumb away: a compact bar slides
@@ -52,6 +53,7 @@ export function MobileDownloadBar() {
         <a
           href={getDownloadUrl()}
           download
+          onClick={() => trackDownload('mobile_bar')}
           tabIndex={show ? 0 : -1}
           className="btn btn-primary shrink-0 !rounded-lg px-4 py-3 text-[0.85rem]"
         >

@@ -87,7 +87,7 @@ export function Install() {
           </ol>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <DownloadButton size="lg" withMeta />
+            <DownloadButton size="lg" withMeta source="install" />
             <a href="#faq" className="btn btn-ghost w-full py-4 sm:w-auto">
               {t.nav.faq}
               <svg viewBox="0 0 24 24" className="size-3.5 opacity-60" fill="none" aria-hidden="true">
