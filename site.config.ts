@@ -70,6 +70,13 @@ export const siteConfig = {
     url: (process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://zznotveykpwgxxcswbfh.supabase.co').replace(/\/$/, ''),
     publishableKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_mPfC1wD3ss0GvzGFDUFWDw_GwjHHCeH',
   },
+
+  /**
+   * Downloads that happened before Supabase click tracking went live.
+   * Estimated from Vercel Analytics (40 visitors / 61 page views) — added to
+   * the real tracked clicks shown in the hero. Set to 0 to show raw counts.
+   */
+  downloadCountBase: 15,
 } as const;
 
 const PLACEHOLDER_SHA = /^0+$/;

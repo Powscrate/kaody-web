@@ -100,10 +100,16 @@ Every download click is sent to Supabase (`public.apk_downloads`), one row per c
 `apk_download` custom event in Vercel Web Analytics. To set it up:
 
 1. Run [`supabase/apk_downloads.sql`](supabase/apk_downloads.sql) once in the Supabase SQL editor.
+   It creates the table, the insert-only RLS policy and the `apk_download_count()` RPC used by the
+   hero badge.
 2. The project URL and publishable key live in `site.config.ts` (they are public by design). Optional
    overrides: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 3. Count with the queries at the bottom of the SQL file. RLS only allows `insert` for `anon`, so
-   nobody can read, change or delete rows with the key shipped to the browser.
+   nobody can read, change or delete rows with the key shipped to the browser; the RPC exposes only
+   the aggregate total.
+4. The hero badge shows `real tracked clicks + downloadCountBase` from `site.config.ts`. The base
+   covers downloads from before click tracking existed (estimated from Vercel Analytics); set it to
+   `0` for raw counts. If the RPC is unavailable the badge is simply hidden.
 
 These are click counts, not confirmed completed downloads. Analytics failures never block the
 download link.

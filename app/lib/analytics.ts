@@ -22,6 +22,34 @@ export function trackDownload(source: string) {
   logClickInSupabase(source);
 }
 
+/**
+ * Aggregated APK download count for the hero badge: tracked clicks in
+ * Supabase (via the `apk_download_count` RPC, which exposes only the total)
+ * plus the pre-tracking baseline from site.config.ts. Returns `null` when the
+ * RPC is unavailable so the hero can omit the badge instead of showing zero.
+ */
+export async function fetchDownloadCount(): Promise<number | null> {
+  const { url, publishableKey } = siteConfig.supabase;
+  if (!url || !publishableKey || typeof fetch !== 'function') return null;
+  try {
+    const response = await fetch(`${url}/rest/v1/rpc/apk_download_count`, {
+      method: 'POST',
+      headers: {
+        apikey: publishableKey,
+        Authorization: `Bearer ${publishableKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: '{}',
+    });
+    if (!response.ok) return null;
+    const tracked = Number(await response.json());
+    if (!Number.isFinite(tracked) || tracked < 0) return null;
+    return Math.floor(tracked) + siteConfig.downloadCountBase;
+  } catch {
+    return null;
+  }
+}
+
 function logClickInSupabase(source: string) {
   const { url, publishableKey } = siteConfig.supabase;
   if (!url || !publishableKey || typeof fetch !== 'function') return;

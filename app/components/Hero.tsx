@@ -6,6 +6,7 @@ import { Logo } from './Logo';
 import { DigitalRain } from './DigitalRain';
 import { HeroTerminal } from './HeroTerminal';
 import { DownloadButton } from './Downloads';
+import { DownloadCount } from './DownloadCount';
 import { Tilt, useReducedMotion } from './effects';
 import { asset } from '../lib/site';
 import { siteConfig } from '../../site.config';
@@ -110,8 +111,9 @@ export function Hero() {
           <div id="hero-cta" className="mt-6 flex flex-col gap-3 scroll-mt-24 sm:mt-8 sm:flex-row sm:items-center">
             <DownloadButton size="lg" className="w-full sm:w-auto" withMeta source="hero" />
           </div>
+          <DownloadCount />
 
-          <ul className="mt-4 flex flex-wrap sm:mt-6 items-center gap-x-2 gap-y-2 font-mono text-[0.72rem] text-[#8a93a6]">
+          <ul className="mt-2 flex flex-wrap sm:mt-3 items-center gap-x-2 gap-y-2 font-mono text-[0.72rem] text-[#8a93a6]">
             {t.hero.trust.map((item, i) => (
               <li key={item} className="flex items-center gap-2">
                 {i > 0 && (

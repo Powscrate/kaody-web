@@ -25,6 +25,27 @@ create policy "record apk download click"
 
 grant insert on public.apk_downloads to anon;
 
+-- ── Public aggregate for the hero badge ────────────────────────────────────
+-- Exposes ONLY the total count to visitors (no rows), via
+-- POST /rest/v1/rpc/apk_download_count with the publishable key.
+-- Debug/test rows from the setup are excluded.
+create or replace function public.apk_download_count()
+returns bigint
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select count(*)
+  from public.apk_downloads
+  where source <> 'debug' and version <> '0.0.0';
+$$;
+
+revoke all on function public.apk_download_count() from public;
+grant execute on function public.apk_download_count() to anon;
+
+notify pgrst, 'reload schema';
+
 -- ── Reading the numbers (SQL editor / service role only) ───────────────────
 --
 -- Total clicks:
