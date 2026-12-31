@@ -33,8 +33,8 @@ export const siteConfig = {
   version: '1.0.0',                 // shown in the nav, hero, CTA, JSON-LD
   releaseDate: '2026-12-08',
   downloadPath: '/downloads/kaody-1.0.0.apk',
-  fileSize: '9 MB',
-  fileSizeBytes: 9_437_184,         // used by JSON-LD
+  fileSize: '5.6 MB',
+  fileSizeBytes: 5_884_564,         // used by JSON-LD
   sha256: '000…000',                // ← paste the real digest here
   minAndroid: '8.0',
   arch: 'arm64',

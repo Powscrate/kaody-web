@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     'Termux alternative',
     'OpenCode',
     'APK download',
-    'open source code editor',
+    'code editor for Android',
   ],
   authors: [{ name: 'Kaody contributors' }],
   creator: 'Kaody',
@@ -62,7 +62,8 @@ export const metadata: Metadata = {
   manifest: `${base}/site.webmanifest`,
   icons: {
     icon: [
-      { url: `${base}/icon.svg`, type: 'image/svg+xml' },
+      { url: `${base}/icon-192.png`, type: 'image/png', sizes: '192x192' },
+      { url: `${base}/icon-512.png`, type: 'image/png', sizes: '512x512' },
       { url: `${base}/favicon.ico`, sizes: 'any' },
     ],
     apple: [{ url: `${base}/apple-touch-icon.png`, sizes: '180x180' }],
