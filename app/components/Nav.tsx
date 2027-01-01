@@ -1,15 +1,21 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
 import { getDownloadUrl, siteConfig } from '../../site.config';
 import { trackDownload } from '../lib/analytics';
+import { asset } from '../lib/site';
 
 const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'security', 'faq', 'support'] as const;
 
 export function Nav() {
   const { t, locale, setLocale } = useLocale();
+  const pathname = usePathname();
+  const onHome = pathname === '/';
+  const onGuide = pathname.startsWith('/guide');
+  const sectionHref = (id: string) => (onHome ? `#${id}` : `${asset('/')}#${id}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string>('');
@@ -24,6 +30,7 @@ export function Nav() {
 
   // Highlight the section currently in view.
   useEffect(() => {
+    if (onHome) return;
     if (!('IntersectionObserver' in window)) return;
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
@@ -37,7 +44,7 @@ export function Nav() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [onHome]);
 
   // Escape closes the mobile sheet; lock scroll while it is open.
   useEffect(() => {
@@ -94,36 +101,51 @@ export function Nav() {
       >
         <div className="wrap flex h-16 items-center gap-3 sm:h-[4.25rem]">
           <a
-            href="#top"
+            href={onHome ? '#top' : asset('/')}
             className="group flex shrink-0 items-center gap-2.5 rounded-lg py-1"
             aria-label={`Kaody — ${t.hero.tagline}`}
           >
             <Logo size={30} className="transition-transform duration-300 group-hover:-rotate-6" />
             <span className="font-mono text-[1.02rem] font-bold tracking-tight">Kaody</span>
-            <span className="hidden rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.6rem] text-[#8a93a6] sm:inline">
+            <span className="hidden rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.6rem] text-[#8a93a6] xl:inline">
               v{siteConfig.version}
             </span>
           </a>
 
-          <nav aria-label={t.a11y.mainNav} className="ml-4 hidden items-center gap-0.5 lg:flex">
+          <nav aria-label={t.a11y.mainNav} className="ml-3 hidden items-center gap-0 lg:flex xl:ml-4 xl:gap-0.5">
             {SECTIONS.map((id) => (
               <a
                 key={id}
-                href={`#${id}`}
-                aria-current={active === id ? 'true' : undefined}
-                className={`relative rounded-md px-3 py-2 text-[0.86rem] transition-colors ${
-                  active === id ? 'text-[#e6e8ee]' : 'text-[#8a93a6] hover:text-[#e6e8ee]'
+                href={sectionHref(id)}
+                aria-current={onHome && active === id ? 'true' : undefined}
+                className={`relative whitespace-nowrap rounded-md px-2 py-2 text-[0.8rem] transition-colors xl:px-3 xl:text-[0.86rem] ${
+                  onHome && active === id ? 'text-[#e6e8ee]' : 'text-[#8a93a6] hover:text-[#e6e8ee]'
                 }`}
               >
                 {t.nav[id]}
-                {active === id && (
+                {onHome && active === id && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-[#ff7a1a] to-transparent"
+                    className="absolute inset-x-2 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-[#ff7a1a] to-transparent xl:inset-x-3"
                   />
                 )}
               </a>
             ))}
+            <a
+              href={asset('/guide/')}
+              aria-current={onGuide ? 'page' : undefined}
+              className={`relative whitespace-nowrap rounded-md px-2 py-2 text-[0.8rem] transition-colors xl:px-3 xl:text-[0.86rem] ${
+                onGuide ? 'text-[#e6e8ee]' : 'text-[#8a93a6] hover:text-[#e6e8ee]'
+              }`}
+            >
+              {t.nav.guide}
+              {onGuide && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-2 -bottom-0.5 h-px bg-gradient-to-r from-transparent via-[#ff7a1a] to-transparent xl:inset-x-3"
+                />
+              )}
+            </a>
           </nav>
 
           <div className="ml-auto flex items-center gap-2">
@@ -136,7 +158,7 @@ export function Nav() {
               className="btn btn-primary hidden !rounded-lg px-4 py-2.5 text-[0.84rem] sm:inline-flex"
             >
               <span>{t.nav.download}</span>
-              <span className="font-mono text-[0.7rem] opacity-70">v{siteConfig.version}</span>
+              <span className="hidden font-mono text-[0.7rem] opacity-70 xl:inline">v{siteConfig.version}</span>
             </a>
 
             <button
@@ -182,7 +204,7 @@ export function Nav() {
           {SECTIONS.map((id) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={sectionHref(id)}
               onClick={() => setOpen(false)}
               className="flex items-center justify-between rounded-lg px-2 py-3 font-mono text-[0.95rem] text-[#c8cede] hover:bg-white/[0.04]"
             >
@@ -192,6 +214,17 @@ export function Nav() {
               </span>
             </a>
           ))}
+          <a
+            href={asset('/guide/')}
+            onClick={() => setOpen(false)}
+            aria-current={onGuide ? 'page' : undefined}
+            className="flex items-center justify-between rounded-lg px-2 py-3 font-mono text-[0.95rem] text-[#c8cede] hover:bg-white/[0.04]"
+          >
+            {t.nav.guide}
+            <span className="text-[#4b5364]" aria-hidden="true">
+              →
+            </span>
+          </a>
 
           <div className="mt-4 flex items-center justify-between gap-3">
             <LangToggle />

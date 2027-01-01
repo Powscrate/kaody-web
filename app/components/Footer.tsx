@@ -1,16 +1,21 @@
 'use client';
 
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLocale } from './LocaleProvider';
 import { Logo } from './Logo';
 import { Reveal } from './effects';
 import { getDownloadUrl, siteConfig } from '../../site.config';
 import { trackDownload } from '../lib/analytics';
+import { asset } from '../lib/site';
 
 type Panel = 'licenses' | 'privacy' | 'terms' | null;
 
 export function Footer() {
   const { t, locale, setLocale } = useLocale();
+  const pathname = usePathname();
+  const onHome = pathname === '/';
+  const sectionHref = (id: string) => (onHome ? `#${id}` : `${asset('/')}#${id}`);
   const [panel, setPanel] = useState<Panel>(null);
 
   const Legal = ({ title, body }: { title: string; body: string }) => (
@@ -34,7 +39,7 @@ export function Footer() {
       <div className="wrap py-12 sm:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <a href="#top" className="flex items-center gap-2.5">
+            <a href={onHome ? '#top' : asset('/')} className="flex items-center gap-2.5">
               <Logo size={30} />
               <span className="font-mono text-[1rem] font-bold tracking-tight">Kaody</span>
               <span className="rounded border border-white/10 px-1.5 py-0.5 font-mono text-[0.6rem] text-[#8a93a6]">
@@ -62,9 +67,21 @@ export function Footer() {
           <nav aria-label={t.footer.product}>
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.product}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
-              {(['features', 'screens', 'install', 'security', 'faq'] as const).map((key) => (
+              {(['features', 'screens', 'install'] as const).map((key) => (
                 <li key={key}>
-                  <a href={`#${key}`} className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                  <a href={sectionHref(key)} className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                    {t.footer.links[key]}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a href={asset('/guide/')} className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                  {t.footer.links.guide}
+                </a>
+              </li>
+              {(['security', 'faq'] as const).map((key) => (
+                <li key={key}>
+                  <a href={sectionHref(key)} className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
                     {t.footer.links[key]}
                   </a>
                 </li>
@@ -76,7 +93,7 @@ export function Footer() {
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.resources}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
               <li>
-                <a href="#support" className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
+                <a href={sectionHref('support')} className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
                   {t.footer.links.support}
                 </a>
               </li>

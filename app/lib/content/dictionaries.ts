@@ -43,6 +43,7 @@ const en = {
     security: 'Security',
     faq: 'FAQ',
     support: 'Support',
+    guide: 'Guide',
     download: 'Download',
   },
 
@@ -226,7 +227,7 @@ const en = {
   install: {
     eyebrow: 'Install',
     title: 'Three steps, about a minute',
-    sub: 'Kaody ships as a direct APK while the Google Play release is in the works. You install it once, then updates come from the app.',
+    sub: 'Kaody ships as a direct APK while the Google Play release is in the works. To update later, download the newer APK and install it over this one — your projects and settings are kept.',
     steps: [
       {
         title: 'Download the APK',
@@ -238,7 +239,7 @@ const en = {
       },
       {
         title: 'Open Kaody and pick a project',
-        desc: 'First launch takes a few seconds to set up the Linux userland, then create a project in device storage. Done.',
+        desc: 'Walk through the welcome screens: install the optional Linux tools (about 40 MB) or choose Later, then create a project — ideally in device storage. Done.',
       },
     ],
     download: 'Download APK',
@@ -351,6 +352,10 @@ const en = {
         q: 'How can I send feedback?',
         a: 'Email tantelygasikara@gmail.com — bug reports, feature ideas and questions are all welcome. There is no account or form in between.',
       },
+      {
+        q: 'Is there a full guide?',
+        a: 'Yes. The complete step-by-step guide covers installation, projects, the editor, Terminix, packages, running code and web preview, Git over SSH, AI agents, settings, updates and troubleshooting — at kaody.vercel.app/guide.',
+      },
     ],
   },
 
@@ -403,6 +408,7 @@ const en = {
       features: 'Features',
       screens: 'Screenshots',
       install: 'Install',
+      guide: 'Guide',
       faq: 'FAQ',
       download: 'Download APK',
       licenses: 'Licenses & credits',
@@ -463,6 +469,7 @@ const fr: Dictionary = {
     security: 'Sécurité',
     faq: 'FAQ',
     support: 'Soutenir',
+    guide: 'Guide',
     download: 'Télécharger',
   },
 
@@ -646,7 +653,7 @@ const fr: Dictionary = {
   install: {
     eyebrow: 'Installer',
     title: 'Trois étapes, une minute',
-    sub: 'Kaody est distribué en APK direct en attendant Google Play. Vous l’installez une fois, les mises à jour viennent ensuite de l’app.',
+    sub: 'Kaody est distribué en APK direct en attendant Google Play. Pour mettre à jour plus tard, téléchargez l’APK plus récent et installez-le par-dessus celui-ci — vos projets et réglages sont conservés.',
     steps: [
       {
         title: 'Téléchargez l’APK',
@@ -658,7 +665,7 @@ const fr: Dictionary = {
       },
       {
         title: 'Ouvrez Kaody et choisissez un projet',
-        desc: 'Le premier lancement prépare l’environnement Linux en quelques secondes, puis créez un projet dans le stockage de l’appareil. C’est fini.',
+        desc: 'Passez les écrans de bienvenue : installez les outils Linux facultatifs (environ 40 Mo) ou choisissez Plus tard, puis créez un projet — de préférence dans le stockage de l’appareil. C’est fini.',
       },
     ],
     download: 'Télécharger l’APK',
@@ -771,6 +778,10 @@ const fr: Dictionary = {
         q: 'Comment envoyer un retour ?',
         a: 'Écrivez à tantelygasikara@gmail.com — rapports de bugs, idées de fonctionnalités et questions sont les bienvenus. Ni compte ni formulaire intermédiaire.',
       },
+      {
+        q: 'Existe-t-il un guide complet ?',
+        a: 'Oui. Le guide complet pas à pas couvre l’installation, les projets, l’éditeur, Terminix, les paquets, l’exécution et l’aperçu Web, Git en SSH, les agents IA, les réglages, les mises à jour et le dépannage — sur kaody.vercel.app/guide.',
+      },
     ],
   },
 
@@ -823,6 +834,7 @@ const fr: Dictionary = {
       features: 'Fonctions',
       screens: 'Captures',
       install: 'Installer',
+      guide: 'Guide',
       faq: 'FAQ',
       download: 'Télécharger l’APK',
       licenses: 'Licences et crédits',
