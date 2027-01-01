@@ -29,6 +29,7 @@ const en = {
     next: 'Next screenshot',
     copy: 'Copy SHA-256 checksum',
     copied: 'Checksum copied to clipboard',
+    copyCert: 'Copy signing certificate SHA-256',
     external: ' (opens in a new tab)',
     terminalDemo: 'Animated demo of the Kaody terminal',
   },
@@ -39,6 +40,7 @@ const en = {
     agents: 'Agents',
     screens: 'Screenshots',
     install: 'Install',
+    security: 'Security',
     faq: 'FAQ',
     support: 'Support',
     download: 'Download',
@@ -253,6 +255,62 @@ const en = {
     reqs: ['Android 8.0 (Oreo) or newer', 'arm64 device recommended', '5.6 MB download'],
   },
 
+  security: {
+    eyebrow: 'Security & trust',
+    title: 'Safe to install. Easy to check.',
+    sub: 'No ads, no trackers, no hidden data collection. Every claim below can be verified against the APK you download.',
+    scan: {
+      kicker: 'VirusTotal · public report',
+      title: 'Scanned by 70+ antivirus engines',
+      body: 'The exact 1.0.0 APK is checked on VirusTotal, and the report is tied to its SHA-256. Anyone can read it, no account needed.',
+      cta: 'View the VirusTotal report',
+    },
+    signed: {
+      kicker: 'Digital signature',
+      title: 'Signed by Powscrate',
+      body: 'The release is signed with a 4096-bit RSA key (APK Signature Scheme v2). Future updates will carry the same signature.',
+      signerLabel: 'Signer',
+      signer: 'CN=Kaody · O=Powscrate',
+      certLabel: 'Certificate SHA-256',
+      copy: 'Copy',
+      copied: 'Copied',
+    },
+    privacy: {
+      kicker: 'No tracking',
+      title: 'No ads. No trackers.',
+      points: [
+        'No advertising or analytics SDK inside the app',
+        'No crash reporter, no Kaody account, no telemetry server',
+        'Your files stay on your phone; agents only reach the provider you choose',
+      ],
+      libs: 'Only bundled libraries: AndroidX, Material, xz and the Termux terminal components.',
+    },
+    permissions: {
+      kicker: 'Android permissions',
+      title: 'Only what a terminal needs',
+      rows: [
+        { perm: 'Internet · Network state', why: 'For git, curl, pkg and the AI provider you choose.' },
+        { perm: 'Storage (read / write)', why: 'For your project files and the Linux home folder.' },
+        { perm: 'Foreground service · Notifications', why: 'Keeps long commands and installs running in the background.' },
+        { perm: 'Wake lock · Vibrate', why: 'Stops the phone sleeping during builds; haptic feedback.' },
+      ],
+      neverTitle: 'Never requested',
+      never: ['Location', 'Camera', 'Microphone', 'Contacts', 'SMS', 'Phone calls', 'Accessibility', 'Installing other apps'],
+    },
+    verify: {
+      kicker: 'Check it yourself',
+      title: 'Verify the APK in two commands',
+      desc: 'On your computer, compare the file hash and the signer certificate with the values below.',
+      download: 'Download the .sha256 file',
+      expectedSha: 'Expected SHA-256',
+      expectedCert: 'Expected certificate SHA-256',
+    },
+    warning: {
+      title: 'Why Android warns before installing',
+      body: 'Play Protect warns for any app installed outside the Play Store. It is a reputation warning for unknown downloads, not a virus detection — verify the hash and signature above before you install.',
+    },
+  },
+
   faq: {
     eyebrow: 'FAQ',
     title: 'Questions, answered',
@@ -268,6 +326,10 @@ const en = {
       {
         q: 'Is it on Google Play?',
         a: 'Not yet. Kaody 1.0 is distributed as a direct APK download. Play Store distribution is being prepared; the APK here is the same build.',
+      },
+      {
+        q: 'Is Kaody safe? Why does Android warn me?',
+        a: 'Kaody contains no ads, trackers or telemetry, asks only for the permissions a terminal needs, and is signed by Powscrate. Android shows a Play Protect warning for any app installed outside the Play Store — that is a reputation warning, not a virus detection. The SHA-256, signing certificate and VirusTotal report in the Security section let you verify the APK before installing.',
       },
       {
         q: 'Is my code private?',
@@ -344,6 +406,7 @@ const en = {
       faq: 'FAQ',
       download: 'Download APK',
       licenses: 'Licenses & credits',
+      security: 'Security',
       privacy: 'Privacy',
       terms: 'Terms of use',
       support: 'Support Kaody',
@@ -353,7 +416,7 @@ const en = {
       'Kaody is proprietary software. It includes open-source components from the Termux, CodeMirror, OpenCode, Debian and Linux communities, with JetBrains Mono, Inter and the Solarized colour schemes; full third-party notices ship inside the app (Settings → About → Licences). OpenCode, Kilo Code, Cline, Claude and their logos are trademarks of their respective owners.',
     privacyTitle: 'Privacy',
     privacyBody:
-      'This website uses no cookies, trackers or third-party analytics. The app keeps your files on your device; AI agents only reach the provider you choose.',
+      'No advertising cookies and no third-party trackers. Page views are counted anonymously with Vercel Analytics (cookieless, aggregate only). APK download clicks are counted in Supabase — only the button source, version and time are stored, never an account or IP address. The app keeps your files on your device; AI agents only reach the provider you choose.',
     termsTitle: 'Terms of use',
     termsBody:
       'Kaody is proprietary software © 2026 Powscrate. You may install and use it on devices you own or control, for personal use. You may not resell, redistribute, modify, reverse engineer or repackage it, or remove its notices. Open-source components keep their own licences (see Licences & credits). The app is provided "as is", without warranty, and liability is limited to the extent the law allows. These terms are governed by the law of Madagascar. Questions: tantelygasikara@gmail.com.',
@@ -386,6 +449,7 @@ const fr: Dictionary = {
     next: 'Capture suivante',
     copy: 'Copier la somme de contrôle SHA-256',
     copied: 'Somme de contrôle copiée',
+    copyCert: 'Copier l’empreinte SHA-256 du certificat de signature',
     external: ' (s’ouvre dans un nouvel onglet)',
     terminalDemo: 'Démo animée du terminal de Kaody',
   },
@@ -396,6 +460,7 @@ const fr: Dictionary = {
     agents: 'Agents',
     screens: 'Captures',
     install: 'Installer',
+    security: 'Sécurité',
     faq: 'FAQ',
     support: 'Soutenir',
     download: 'Télécharger',
@@ -607,7 +672,63 @@ const fr: Dictionary = {
       hint: 'Comparez avec sha256sum kaody-1.0.0.apk sur votre ordinateur avant d’installer.',
     },
     reqTitle: 'Prérequis',
-    reqs: ['Android 8.0 (Oreo) ou plus récent', 'Appareil arm64 recommandé', 'Téléchargement d’environ 9 Mo'],
+    reqs: ['Android 8.0 (Oreo) ou plus récent', 'Appareil arm64 recommandé', 'Téléchargement de 5.6 Mo'],
+  },
+
+  security: {
+    eyebrow: 'Sécurité et confiance',
+    title: 'Sûre à installer. Facile à vérifier.',
+    sub: 'Pas de pub, pas de traqueur, aucune collecte cachée. Tout ce qui suit se vérifie sur l’APK que vous téléchargez.',
+    scan: {
+      kicker: 'VirusTotal · rapport public',
+      title: 'Analysé par plus de 70 moteurs antivirus',
+      body: 'L’APK 1.0.0 exact est analysé sur VirusTotal et le rapport est lié à son SHA-256. Tout le monde peut le consulter, sans compte.',
+      cta: 'Voir le rapport VirusTotal',
+    },
+    signed: {
+      kicker: 'Signature numérique',
+      title: 'Signé par Powscrate',
+      body: 'La version est signée avec une clé RSA 4096 bits (schéma de signature APK v2). Les prochaines mises à jour porteront la même signature.',
+      signerLabel: 'Signataire',
+      signer: 'CN=Kaody · O=Powscrate',
+      certLabel: 'SHA-256 du certificat',
+      copy: 'Copier',
+      copied: 'Copié',
+    },
+    privacy: {
+      kicker: 'Aucun pistage',
+      title: 'Pas de pub. Pas de traqueur.',
+      points: [
+        'Aucun SDK publicitaire ou d’analyse dans l’app',
+        'Aucun rapporteur de crash, aucun compte Kaody, aucun serveur de télémétrie',
+        'Vos fichiers restent sur votre téléphone ; les agents ne joignent que le fournisseur que vous choisissez',
+      ],
+      libs: 'Seules bibliothèques embarquées : AndroidX, Material, xz et les composants du terminal Termux.',
+    },
+    permissions: {
+      kicker: 'Permissions Android',
+      title: 'Seulement ce qu’il faut à un terminal',
+      rows: [
+        { perm: 'Internet · État du réseau', why: 'Pour git, curl, pkg et le fournisseur IA que vous choisissez.' },
+        { perm: 'Stockage (lecture / écriture)', why: 'Pour vos fichiers de projet et le dossier personnel Linux.' },
+        { perm: 'Service en arrière-plan · Notifications', why: 'Pour garder les commandes longues et les installations actives.' },
+        { perm: 'Wake lock · Vibreur', why: 'Empêche le téléphone de dormir pendant les builds ; retour haptique.' },
+      ],
+      neverTitle: 'Jamais demandées',
+      never: ['Localisation', 'Caméra', 'Micro', 'Contacts', 'SMS', 'Appels', 'Accessibilité', 'Installer d’autres apps'],
+    },
+    verify: {
+      kicker: 'Vérifiez vous-même',
+      title: 'Vérifiez l’APK en deux commandes',
+      desc: 'Sur votre ordinateur, comparez l’empreinte du fichier et le certificat du signataire avec les valeurs ci-dessous.',
+      download: 'Télécharger le fichier .sha256',
+      expectedSha: 'SHA-256 attendu',
+      expectedCert: 'SHA-256 du certificat attendu',
+    },
+    warning: {
+      title: 'Pourquoi Android prévient avant l’installation',
+      body: 'Play Protect prévient pour toute app installée hors du Play Store. C’est un avertissement de réputation lié à un téléchargement inconnu, pas un résultat de virus — vérifiez l’empreinte et la signature ci-dessus avant d’installer.',
+    },
   },
 
   faq: {
@@ -625,6 +746,10 @@ const fr: Dictionary = {
       {
         q: 'Est-ce sur Google Play ?',
         a: 'Pas encore. Kaody 1.0 est distribué en APK direct. La publication sur le Play Store est en préparation ; l’APK ici est la même version.',
+      },
+      {
+        q: 'Kaody est-elle sûre ? Pourquoi Android m’avertit-il ?',
+        a: 'Kaody ne contient ni pub, ni traqueur, ni télémétrie, ne demande que les permissions nécessaires à un terminal et est signée par Powscrate. Android affiche un avertissement Play Protect pour toute app installée hors du Play Store — c’est un avertissement de réputation, pas une détection de virus. Le SHA-256, le certificat de signature et le rapport VirusTotal de la section Sécurité permettent de vérifier l’APK avant de l’installer.',
       },
       {
         q: 'Mon code reste-t-il privé ?',
@@ -701,6 +826,7 @@ const fr: Dictionary = {
       faq: 'FAQ',
       download: 'Télécharger l’APK',
       licenses: 'Licences et crédits',
+      security: 'Sécurité',
       privacy: 'Confidentialité',
       terms: 'Conditions d’utilisation',
       support: 'Soutenir Kaody',
@@ -710,7 +836,7 @@ const fr: Dictionary = {
       'Kaody est un logiciel propriétaire. Il inclut des composants open source des communautés Termux, CodeMirror, OpenCode, Debian et Linux, avec JetBrains Mono, Inter et les palettes Solarized ; les mentions complètes sont incluses dans l’app (Réglages → À propos → Licences). OpenCode, Kilo Code, Cline, Claude et leurs logos sont des marques de leurs propriétaires respectifs.',
     privacyTitle: 'Confidentialité',
     privacyBody:
-      'Ce site n’utilise ni cookie, ni traqueur, ni outil d’analyse tiers. L’app conserve vos fichiers sur votre appareil ; les agents IA ne joignent que le fournisseur que vous choisissez.',
+      'Aucun cookie publicitaire et aucun traqueur tiers. Les pages vues sont comptées anonymement avec Vercel Analytics (sans cookie, en agrégé). Les clics de téléchargement de l’APK sont comptés dans Supabase — seuls la source du bouton, la version et l’heure sont enregistrées, jamais un compte ni une adresse IP. L’app conserve vos fichiers sur votre appareil ; les agents IA ne joignent que le fournisseur que vous choisissez.',
     termsTitle: 'Conditions d’utilisation',
     termsBody:
       'Kaody est un logiciel propriétaire © 2026 Powscrate. Vous pouvez l’installer et l’utiliser sur les appareils que vous possédez ou contrôlez, pour un usage personnel. Vous ne pouvez pas le revendre, le redistribuer, le modifier, le désosser ni le réempaqueter, ni supprimer ses mentions. Les composants open source conservent leurs propres licences (voir Licences et crédits). L’application est fournie « en l’état », sans garantie, et la responsabilité est limitée dans la mesure permise par le droit. Ces conditions sont régies par le droit de Madagascar. Questions : tantelygasikara@gmail.com.',

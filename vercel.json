@@ -23,7 +23,7 @@
       ]
     },
     {
-      "source": "/downloads/(.*)",
+      "source": "/downloads/(.*\\.apk)",
       "headers": [
         {
           "key": "Content-Type",
@@ -32,6 +32,15 @@
         {
           "key": "Content-Disposition",
           "value": "attachment"
+        }
+      ]
+    },
+    {
+      "source": "/downloads/(.*\\.sha256)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
         }
       ]
     }

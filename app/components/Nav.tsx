@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 import { getDownloadUrl, siteConfig } from '../../site.config';
 import { trackDownload } from '../lib/analytics';
 
-const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'faq', 'support'] as const;
+const SECTIONS = ['features', 'git', 'agents', 'screens', 'install', 'security', 'faq', 'support'] as const;
 
 export function Nav() {
   const { t, locale, setLocale } = useLocale();

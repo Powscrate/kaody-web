@@ -9,6 +9,7 @@ import { GitFlow } from './GitFlow';
 import { Agents } from './Agents';
 import { Screens } from './Screens';
 import { Install } from './Install';
+import { Security } from './Security';
 import { FAQ } from './FAQ';
 import { Support } from './Support';
 import { FinalCTA } from './FinalCTA';
@@ -40,6 +41,7 @@ export function LandingPage() {
         <Agents />
         <Screens />
         <Install />
+        <Security />
         <FAQ />
         <Support />
         <FinalCTA />

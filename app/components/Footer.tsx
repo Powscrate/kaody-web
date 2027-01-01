@@ -62,7 +62,7 @@ export function Footer() {
           <nav aria-label={t.footer.product}>
             <h2 className="font-mono text-[0.66rem] uppercase tracking-[0.16em] text-[#6f7789]">{t.footer.product}</h2>
             <ul className="mt-3 space-y-2 text-[0.84rem]">
-              {(['features', 'screens', 'install', 'faq'] as const).map((key) => (
+              {(['features', 'screens', 'install', 'security', 'faq'] as const).map((key) => (
                 <li key={key}>
                   <a href={`#${key}`} className="text-[#8a93a6] transition-colors hover:text-[#e6e8ee]">
                     {t.footer.links[key]}

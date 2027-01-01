@@ -10,6 +10,12 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+/** SHA-256 of the published APK — single source for the UI, security page and VirusTotal link. */
+const APK_SHA256 = 'e33958969ec4e3e655180f4d20a928964e037eead1d2ef65584c9188443f30ab';
+
+/** Release signing certificate SHA-256 (CN=Kaody, O=Powscrate, RSA 4096). */
+const SIGNER_CERT_SHA256 = 'e52f26d47d23de17e92476aa1dab394a36bce812686b2a368923458ccd1a9820';
+
 export const siteConfig = {
   name: 'Kaody',
   /** Used for absolute URLs in metadata, sitemap and JSON-LD. */
@@ -54,7 +60,11 @@ export const siteConfig = {
    * verifies against a fake hash. Replace it with the real digest to remove
    * the "placeholder" note automatically.
    */
-  sha256: 'e33958969ec4e3e655180f4d20a928964e037eead1d2ef65584c9188443f30ab',
+  sha256: APK_SHA256,
+  /** SHA-256 fingerprint of the APK signing certificate. */
+  signerCertSha256: SIGNER_CERT_SHA256,
+  /** Public VirusTotal report for the published APK. */
+  virusTotalUrl: `https://www.virustotal.com/gui/file/${APK_SHA256}`,
 
   minAndroid: '8.0',
   arch: 'arm64',
@@ -97,6 +107,11 @@ export function getDownloadUrl(): string {
   if (siteConfig.downloadPath.startsWith('http')) return siteConfig.downloadPath;
   const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
   return `${base}${siteConfig.downloadPath}`;
+}
+
+/** Public path of the sidecar checksum file (`<apk>.sha256`), for `sha256sum -c`. */
+export function getChecksumFileUrl(): string {
+  return `${getDownloadUrl()}.sha256`;
 }
 
 /** Convenience alias for server components / metadata. */
